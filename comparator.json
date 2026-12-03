@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Arxiv261127153.exists_isLorentzSpace_one",
+    "Arxiv261127153.exists_isProjectiveTensor",
+    "Arxiv261127153.stabilizationClass_nonembedding",
+    "Arxiv261127153.arxiv_2611_27153",
+    "Arxiv261127153.base_lorentz_nonembedding",
+    "Arxiv261127153.finiteBlock_l1Sum_nonembedding",
+    "Arxiv261127153.scalar_L1_nonembedding_superquadratic",
+    "Arxiv261127153.l1_isomorphicallyEmbeds_lorentzSeq",
+    "Arxiv261127153.endpoint_p1_projectiveTensor_embeds",
+    "Arxiv261127153.lorentzSeq_isomorphicallyEmbeds_L1",
+    "Arxiv261127153.scalar_L1_dichotomy_subquadratic"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

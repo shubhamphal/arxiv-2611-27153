@@ -1,0 +1,889 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setlist[enumerate]{leftmargin=2.2em,itemsep=2pt,topsep=4pt}
+\setlist[itemize]{leftmargin=1.8em,itemsep=2pt,topsep=4pt}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\leanid}[1]{{\renewcommand{\_}{\textunderscore\allowbreak}\texttt{#1}}}
+\newcommand{\leandecl}[2]{{\renewcommand{\_}{\textunderscore\allowbreak}\texttt{#1}} (\texttt{\#L#2})}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+
+\title[Nonreflexive Lorentz Spaces Under Projective Tensor Products]{Isomorphic Nonembeddings of Nonreflexive Lorentz Spaces at the Threshold $q = 1$ Under Projective Tensor Products}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 46B03; Secondary 46B28, 46E30, 46M05}
+\keywords{Lorentz spaces, projective tensor product, isomorphic embedding, finite-dimensional decomposition, nonreflexive threshold, decreasing rearrangement, Rademacher averages, Khintchine inequality, Bochner integrable functions}
+
+\begin{document}
+
+\begin{abstract}
+We resolve the nonreflexive threshold problem $q = 1$ posed by Ying Xu, Zhiyao Fang, and Qi Liu (arXiv:2611.27153, Remark 3.10) on the preservation of isomorphic nonembeddings between Lorentz sequence and function spaces under projective tensor products, over both $\mathbb{K} = \mathbb{R}$ and $\mathbb{K} = \mathbb{C}$. For the reflexive range $1 < q < \infty$ with $1 < p < \infty$ and $p \ne q$, Ying Xu, Zhiyao Fang, and Qi Liu proved via unit-ball weak compactness that if a Banach space $X$ admits an $\ell_1$-finite-dimensional decomposition ($\ell_1$-FDD), namely $X \cong \bigl(\bigoplus_{n=0}^{\infty} F_n\bigr)_{\ell_1}$ with $0 < \dim_{\mathbb{K}} F_n < \infty$ (with no uniform bound on $\dim_{\mathbb{K}} F_n$ or Banach--Mazur geometry), and $Y$ is any nonzero Banach space, then $\ell_{p,q} \widehat{\otimes}_\pi Y$ does not isomorphically embed into $L_{p,q}(0, 1) \widehat{\otimes}_\pi X$, leaving the nonreflexive endpoint $q = 1$ open. Because $\ell_{p,1}$ contains isomorphic copies of $\ell_1$ and $p \ne 1$ holds automatically for every $1 < p < \infty$ (including the quadratic case $p = 2$), neither weak compactness nor reflexive coordinate exhaustion applies at $q = 1$.
+
+We prove unconditionally that for every $1 < p < \infty$ (including $p = 2$), every $\mathbb{K}$-Banach space $X$ admitting an $\ell_1$-FDD, and every nonzero $\mathbb{K}$-Banach space $Y$, the projective tensor product $\ell_{p,1}(\mathbb{K}) \widehat{\otimes}_\pi Y$ does not isomorphically embed into $L_{p,1}((0, 1); \mathbb{K}) \widehat{\otimes}_\pi X$. More generally, we establish the nonembedding whenever $X$ belongs to the stabilization class of Banach spaces isomorphic to complemented subspaces of countable $\ell_1$-direct sums of finite-dimensional spaces. The proof replaces weak compactness by three purely metric tools along the canonical basis $(e_k)_{k \ge 0}$ of $\ell_{p,1}$: (i) an additive gliding-hump uniform $\ell_1$-tail vanishing lemma driven by the sublinear flat-sum scaling $\bigl\|\sum_{k \in A} e_k\bigr\|_{p,1} = p\, |A|^{1/p} = o(|A|)$, (ii) an exponentially nested decreasing-weight $L_{p,1}$-equi-integrability lemma for arbitrary bounded operators $\ell_{p,1} \to L_1\bigl(\Omega, \mu; L_{p,1}(0, 1)\bigr)$, and (iii) a decoupled three-zone block decomposition $[0, N) \sqcup [N, N') \sqcup [N', \infty)$ combining dimension-free $(1/3)$-net decompositions on finite-dimensional projective tensor slices with dyadic rearrangement Rademacher bounds across the three regimes $1 < p < 2$, $p = 2$ (using harmonic weights $w_r = (r + 1)^{-1/2}$), and $2 < p < \infty$.
+
+We further determine the exact phase transition for scalar $L_1(\Omega, \mu)$ factors at $q = 1$, extending and contrasting Theorem 3.12 of Ying Xu, Zhiyao Fang, and Qi Liu. In the sub-quadratic range $1 < p < 2$, for every standard Borel probability space $(\Omega, \mu)$, the space $\ell_{p,1}(\mathbb{K}) \widehat{\otimes}_\pi L_1(\Omega, \mu; \mathbb{K})$ embeds isomorphically into $L_{p,1}((0, 1); \mathbb{K}) \widehat{\otimes}_\pi L_1(\Omega, \mu; \mathbb{K})$ if and only if $\mu$ has a nonzero nonatomic part, proved via an explicit dyadic Bernoulli--Rademacher thinning embedding $\ell_{p,1}(\mathbb{K}) \hookrightarrow L_1((0, 1); \mathbb{K})$ combined with the projective Grothendieck--Bochner identity $E \widehat{\otimes}_\pi L_1(\mu) \cong L_1(\mu; E)$. In the super-quadratic range $2 < p < \infty$, this dichotomy reverses completely: for \emph{every} measure space $(\Omega, \mu)$ (even when $\mu$ is purely nonatomic) and every nonzero Banach space $Y$, $\ell_{p,1}(\mathbb{K}) \widehat{\otimes}_\pi Y$ does not embed isomorphically into $L_{p,1}((0, 1); \mathbb{K}) \widehat{\otimes}_\pi L_1(\Omega, \mu; \mathbb{K})$. At the lower endpoint $p = 1$, $\ell_{1,1}(\mathbb{K}) \widehat{\otimes}_\pi X$ embeds complementably into $L_{1,1}((0, 1); \mathbb{K}) \widehat{\otimes}_\pi X$ for every Banach space $X$, confirming sharpness of $p > 1$. All definitions and theorems are formalized and mechanically verified in Lean 4 with Mathlib without unproved assumptions.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Background and the nonreflexive threshold problem at \texorpdfstring{$q = 1$}{q = 1}}
+
+Let $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$ and let $(\Omega, \Sigma, \mu)$ be a measure space. For a measurable function $f : \Omega \to \mathbb{K}$, its \emph{decreasing rearrangement} $f^*_\mu : [0, \infty) \to [0, \infty]$ is defined by
+\begin{equation}\tag{1.1}
+f^*_\mu(t) = \inf\bigl\{s \in [0, \infty] : \mu\bigl(\{\omega \in \Omega : \|f(\omega)\| > s\}\bigr) \le t\bigr\}.
+\end{equation}
+Following Lorentz \cite{Lorentz1950} and Lindenstrauss and Tzafriri \cite[Section 2.b]{LindenstraussTzafriri1979}, for exponents $1 \le p < \infty$ and $1 \le q < \infty$ the \emph{Lorentz functional} (matching equation (1) of Ying Xu, Zhiyao Fang, and Qi Liu \cite{XuFangLiu2026}) is
+\begin{equation}\tag{1.2}
+\|f\|_{L_{p,q}(\mu)} = \biggl(\int_0^\infty \bigl(t^{1/p} f^*_\mu(t)\bigr)^q\, \frac{dt}{t}\biggr)^{1/q} \in [0, \infty].
+\end{equation}
+When $\mu$ is Lebesgue measure restricted to the open unit interval $(0, 1)$, one has $f^*_\mu(t) = 0$ for all $t \ge 1$, so the integral in (1.2) concentrates on $(0, 1)$ and yields the Lorentz function space $L_{p,q}((0, 1); \mathbb{K})$ modulo $\mu$-almost everywhere equality. When $\Omega = \mathbb{N}$ with counting measure $\nu$, one obtains the Lorentz sequence space $\ell_{p,q}(\mathbb{K})$; for a sequence $x = (x_k)_{k \ge 0}$ tending to $0$ whose moduli are rearranged in nonincreasing order $|x_{\pi(0)}| \ge |x_{\pi(1)}| \ge \dots$, the rearrangement equals $|x_{\pi(n)}|$ on $[n, n + 1)$, so at $q = 1$ we have the exact identity
+\begin{equation}\tag{1.3}
+\|x\|_{\ell_{p,1}} = \int_0^\infty t^{1/p - 1} x^*_\nu(t)\, dt = p \sum_{n=0}^\infty \bigl((n + 1)^{1/p} - n^{1/p}\bigr)\, |x_{\pi(n)}|.
+\end{equation}
+Because $1 \le p < \infty$ and $q = 1$, the weight $t \mapsto t^{1/p - 1}$ is nonincreasing on $(0, \infty)$ and $p \ge q = 1$, so $\|\cdot\|_{L_{p,1}(\mu)}$ is a genuine Banach-space norm (rather than merely a quasi-norm; see Lorentz \cite[Theorem 1]{Lorentz1950} and Section 2.1 below) without needing any maximal-function renorming. Note also that $p\, ((n + 1)^{1/p} - n^{1/p}) \asymp (n + 1)^{1/p - 1}$, so our exact integral norm (1.3) coincides up to a multiplicative factor $p$ with the classical discrete weight $\sum_{n=0}^\infty (n + 1)^{1/p - 1} |x_{\pi(n)}|$ of Lindenstrauss and Tzafriri \cite[Section 4.e]{LindenstraussTzafriri1977}.
+
+The classical isomorphic subspace theory of Lorentz spaces, developed by Carothers and Dilworth \cite{CarothersDilworth1988}, Kami\'nska, Maligranda, and Persson \cite{KaminskaMaligrandaPersson1998}, Kuryakov and Sukochev \cite{KuryakovSukochev2015}, Sadovskaya and Sukochev \cite{SadovskayaSukochev2018}, Huang and Sukochev \cite{HuangSukochev2021}, and Huang, Sadovskaya, Sukochev, and Zanin \cite{HuangSadovskayaSukochevZanin2025}, establishes in particular that $\ell_{p,q}$ does not embed isomorphically into $L_{p,q}(0, 1)$ whenever $1 \le q < \infty$, $1 < p < \infty$, and $p \ne q$ (including the delicate threshold $p = 2$, $1 \le q < 2$ settled by Sadovskaya and Sukochev \cite{SadovskayaSukochev2018}). Motivated by stability problems for Banach-space nonembeddings under tensor norms (Ryan \cite[Chapter 2]{Ryan2002}), Ying Xu, Zhiyao Fang, and Qi Liu \cite{XuFangLiu2026} investigated when the base obstruction $\ell_{p,q} \not\hookrightarrow L_{p,q}(0, 1)$ persists after taking the projective tensor product $L_{p,q}(0, 1) \widehat{\otimes}_\pi X$ with an infinite-dimensional Banach space $X$:
+
+\begin{itemize}
+\item In Theorem 3.8 and Corollary 3.9 of \cite{XuFangLiu2026}, they proved that for $1 < p < \infty$ and $1 < q < \infty$ with $p \ne q$, if $X$ admits an $\ell_1$-FDD---meaning that $X$ is topologically linearly isomorphic to $\bigl(\bigoplus_{n=0}^\infty F_n\bigr)_{\ell_1}$ for a sequence of finite-dimensional Banach spaces $F_n$ with $0 < \dim F_n < \infty$---and $Y \ne \{0\}$, then $\ell_{p,q} \widehat{\otimes}_\pi Y \not\hookrightarrow L_{p,q}(0, 1) \widehat{\otimes}_\pi X$.
+\item In Section 5 (Proposition 5.6 and Theorem 5.7) of \cite{XuFangLiu2026}, they extended this in the reflexive range $1 < q < \infty$ to the stabilization class $\mathcal{C}$ of Banach spaces isomorphic to complemented subspaces of countable $\ell_1$-direct sums of finite-dimensional spaces (which is closed under finite projective tensor products by Proposition 5.6 of \cite{XuFangLiu2026}).
+\item In Theorem 3.12 of \cite{XuFangLiu2026}, they proved that for $1 < q < p < 2$ and a standard Borel probability space $(\Omega, \mu)$, $\ell_{p,q} \widehat{\otimes}_\pi L_1(\mu) \hookrightarrow L_{p,q}(0, 1) \widehat{\otimes}_\pi L_1(\mu)$ holds if and only if $\mu$ has a positive nonatomic part, showing in particular that $L_1(0, 1)$ cancels the nonembedding whereas $\ell_1$ preserves it.
+\item In Remark 3.10 of \cite{XuFangLiu2026}, they explicitly isolated the endpoint $q = 1$ as unresolved: at $q = 1$, $\ell_{p,1}$ is nonreflexive (its dual is the Marcinkiewicz sequence space $m_{p', \infty}$, and by \cite[Proposition 4.e.3]{LindenstraussTzafriri1977} $\ell_{p,1}$ contains many isomorphic copies of $\ell_1$), so bounded nets and sequences in $\ell_{p,1}$ need not admit weakly null compression, while the continuous inclusion $L_{p,1}(0, 1) \hookrightarrow L_1(0, 1)$ is not an isomorphic embedding. Consequently, $\ell_1$-FDD preservation at $q = 1$ was left open across the entire range $1 < p < \infty$.
+\end{itemize}
+
+Two further analytical obstacles appear when passing to $q = 1$ and arbitrary $\ell_1$-FDDs $X \cong \bigl(\bigoplus_{n=0}^\infty F_n\bigr)_{\ell_1}$:
+
+\begin{enumerate}
+\item \emph{Unbounded block dimension without uniform constants.} Under the canonical isometric identification
+\begin{equation}\tag{1.4}
+L_{p,1}(0, 1) \widehat{\otimes}_\pi \biggl(\bigoplus_{m=0}^\infty F_m\biggr)_{\ell_1} \cong \biggl(\bigoplus_{m=0}^\infty \bigl(L_{p,1}(0, 1) \widehat{\otimes}_\pi F_m\bigr)\biggr)_{\ell_1},
+\end{equation}
+a bounded operator $T : \ell_{p,1} \to L_{p,1}(0, 1) \widehat{\otimes}_\pi X$ decomposes into coordinate operators $T_m : \ell_{p,1} \to L_{p,1}(0, 1) \widehat{\otimes}_\pi F_m$ satisfying $\sum_{m=0}^\infty \|T_m x\|_\pi \asymp \|T x\|$. Even after truncating an initial head $m < N$ so that $\sup_k \sum_{m \ge N} \|T_m e_k\|_\pi < \varepsilon$, the remaining summands $T_m$ carry arbitrarily large dimensions $d_m = \dim F_m$ (for instance, $F_m = \ell_{p,1}^{m+1}$, which individually contain isometric copies of every $M$-element block of $\ell_{p,1}$ once $m + 1 \ge M$). Any coordinatewise basis projection on $F_m$ introduces a factor growing with $d_m$, which destroys the smallness of $\varepsilon$ on the intermediate coordinates $N \le m < N'$. Conversely, if one attempts to represent $T_m(e_k)$ directly as a nuclear sum $\sum_l g_{m, k, l} \otimes y_{m, k, l}$ with $\sum_l \|g_{m, k, l}\|_{p,1} \le (1 + \delta) \|T_m e_k\|_\pi$ and $\|y_{m, k, l}\|_{F_m} = 1$, the unit vectors $y_{m, k, l}$ depend on $k$ and the large-value truncations of $g_{m, k, l}$ cannot be controlled uniformly before knowing the block length $M$.
+\item \emph{The quadratic exponent $p = 2$ and the non-atomic $L_1(\mu)$ regime.} Unlike $q > 1$, the condition $p \ne q$ does not exclude $p = 2$ at $q = 1$: the space $\ell_{2,1}$ is strictly smaller than $\ell_2$, and flat Rademacher sums $\sum_{r=0}^{M-1} \varepsilon_r e_{k_r}$ have $\|\cdot\|_{2,1}$-norm $2 M^{1/2}$, which matches the Khintchine $L_2$-scale $M^{1/2}$ rather than exceeding it. A flat Rademacher test therefore yields only $M^{1/2} \lesssim M^{1/2}$ at $p = 2$ and produces no contradiction; one must instead pass to harmonic weights $w_r = (r + 1)^{-1/2}$, where a logarithmic gap $H_M = \sum_{r=0}^{M-1} (r + 1)^{-1} \asymp \log M$ versus $H_M^{1/2} \asymp (\log M)^{1/2}$ emerges and requires fourth-moment Khintchine control on rearranged level sets. Meanwhile, for $X = L_1(\Omega, \mu)$ with nonatomic $\mu$, one has $L_{p,1}(0, 1) \widehat{\otimes}_\pi L_1(\mu) \cong L_1\bigl(\mu; L_{p,1}(0, 1)\bigr)$, where no finite-dimensional compactness exists at all; the behavior bifurcates sharply between $1 < p < 2$ (where $\ell_{p,1} \hookrightarrow L_1(0, 1)$ cancels the obstruction) and $2 < p < \infty$ (where cotype $2$ of $L_1$ interacts with $L_{p,1}$-equi-integrability to forbid any embedding even on nonatomic measure spaces).
+\end{enumerate}
+
+\subsection{Statement of main results}
+
+Throughout, $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$ is an arbitrary real or complex scalar field, $E \widehat{\otimes}_\pi F$ denotes the completed projective tensor product of $\mathbb{K}$-Banach spaces $E$ and $F$ characterized up to surjective linear isometry by its universal property for contractive $\mathbb{K}$-bilinear maps (Definition 2.3), and $E \hookrightarrow F$ means that there exists a bounded $\mathbb{K}$-linear map $T : E \to F$ with a constant $c > 0$ satisfying $c \|x\|_E \le \|T x\|_F$ for all $x \in E$; we say $T$ is a \emph{complemented} embedding if in addition there exists a bounded $\mathbb{K}$-linear left inverse $P : F \to E$ with $P \circ T = \mathrm{id}_E$. A $\mathbb{K}$-Banach space $X$ \emph{has an $\ell_1$-FDD} if there exist a sequence $(F_n)_{n \ge 0}$ of nontrivial finite-dimensional $\mathbb{K}$-Banach spaces and a topological $\mathbb{K}$-linear isomorphism $X \simeq \bigl(\bigoplus_{n=0}^\infty F_n\bigr)_{\ell_1}$.
+
+Our first main theorem completely settles Remark 3.10 and the $q = 1$ case of Theorem 3.8 and Corollary 3.9 of \cite{XuFangLiu2026} across all $1 < p < \infty$, including $p = 2$.
+
+\begin{theorem}[Resolution of the $q = 1$ threshold for $\ell_1$-FDD projective tensor factors]
+Let $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$ and $1 < p < \infty$. For every $\mathbb{K}$-Banach space $X$ admitting an $\ell_1$-FDD and every nonzero $\mathbb{K}$-Banach space $Y$, the projective tensor product $\ell_{p,1}(\mathbb{K}) \widehat{\otimes}_\pi Y$ does not isomorphically embed into $L_{p,1}((0, 1); \mathbb{K}) \widehat{\otimes}_\pi X$.
+\end{theorem}
+
+More generally, define the \emph{stabilization class} $\mathcal{C}_{\mathbb{K}}^{\mathrm{comp}}$ (matching the nonreflexive $q = 1$ counterpart of the class $\mathcal{C}$ in \cite[Section 5]{XuFangLiu2026}) to consist of all $\mathbb{K}$-Banach spaces $X$ that embed as a complemented $\mathbb{K}$-Banach subspace of a countable $\ell_1$-direct sum $\bigl(\bigoplus_{m=0}^\infty F_m\bigr)_{\ell_1}$ of finite-dimensional $\mathbb{K}$-normed spaces $F_m$ (with no upper bound on $\dim_{\mathbb{K}} F_m$, and allowing $F_m = \{0\}$). The class $\mathcal{C}_{\mathbb{K}}^{\mathrm{comp}}$ contains the zero space, all finite-dimensional spaces, all spaces with an $\ell_1$-FDD, $\ell_1(\Gamma)$ for countable $\Gamma$, and is closed under passing to complemented subspaces and uniformly complemented countable $\ell_1$-direct sums (including every transfinite iterated $\ell_1$-direct sum of finite-dimensional spaces, which flattens isometrically into a single countable $\ell_1$-sum). By Proposition 2.4(1) and complemented functoriality of $\widehat{\otimes}_\pi$, every $X \in \mathcal{C}_{\mathbb{K}}^{\mathrm{comp}}$ gives a complemented embedding $L_{p,1}(0, 1) \widehat{\otimes}_\pi X \hookrightarrow \bigl(\bigoplus_{m=0}^\infty (L_{p,1}(0, 1) \widehat{\otimes}_\pi F_m)\bigr)_{\ell_1}$.
+
+\begin{theorem}[Stabilization-class nonembedding and nonreflexive consequences]
+Let $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$ and $1 < p < \infty$.
+
+\begin{enumerate}
+\item \textup{(Stabilization class.)} For every $X \in \mathcal{C}_{\mathbb{K}}^{\mathrm{comp}}$ and every nonzero $\mathbb{K}$-Banach space $Y$, $\ell_{p,1}(\mathbb{K}) \widehat{\otimes}_\pi Y \not\hookrightarrow L_{p,1}((0, 1); \mathbb{K}) \widehat{\otimes}_\pi X$.
+\item \textup{(Base Lorentz nonembedding for all $1 < p < \infty$.)} Setting $X = Y = \mathbb{K}$, $\ell_{p,1}(\mathbb{K}) \not\hookrightarrow L_{p,1}((0, 1); \mathbb{K})$ for every $1 < p < \infty$, including $p = 2$.
+\item \textup{(Unbounded finite-dimensional Lorentz blocks.)} The space $\ell_{p,1}(\mathbb{K})$ does not embed isomorphically into $\bigl(\bigoplus_{n=0}^\infty \ell_{p,1}^{n+1}(\mathbb{K})\bigr)_{\ell_1}$, even though every finite-dimensional subspace $\mathrm{span}\{e_0, \dots, e_n\} \subseteq \ell_{p,1}(\mathbb{K})$ embeds isometrically into the $n$-th summand.
+\item \textup{(Nonreflexivity witness.)} For every $1 \le p < \infty$, $\ell_1(\mathbb{K})$ embeds isomorphically into $\ell_{p,1}(\mathbb{K})$ (via disjoint normalized geometric flat blocks), whereas $\ell_1(\mathbb{K}) \in \mathcal{C}_{\mathbb{K}}^{\mathrm{comp}}$.
+\end{enumerate}
+\end{theorem}
+
+Our third and fourth main theorems determine the complete behavior of scalar $L_1(\Omega, \mu; \mathbb{K})$ projective tensor factors at $q = 1$, establishing both the sub-quadratic atomic/nonatomic dichotomy and its unconditional super-quadratic reversal. Recall that for a standard Borel probability space $(\Omega, \Sigma, \mu)$, the diffuse (atomless) locus is $\Omega_{\mathrm{na}} = \{\omega \in \Omega : \mu(\{\omega\}) = 0\}$, and $\mu$ \emph{has a positive nonatomic part} if $\mu(\Omega_{\mathrm{na}}) > 0$ (equivalently, $\mu$ is not purely concentrated on its countable set of point masses $\{\omega \in \Omega : \mu(\{\omega\}) > 0\}$).
+
+\begin{theorem}[Sub-quadratic embedding into $L_1(0, 1)$ and scalar $L_1(\Omega, \mu)$ dichotomy for $1 < p < 2$]
+Let $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$ and $1 < p < 2$.
+
+\begin{enumerate}
+\item \textup{(Explicit embedding $\ell_{p,1} \hookrightarrow L_1(0, 1)$.)} The Lorentz sequence space $\ell_{p,1}(\mathbb{K})$ embeds isomorphically into $L_1((0, 1); \mathbb{K})$.
+\item \textup{(Atomic/nonatomic equivalence.)} Let $(\Omega, \Sigma, \mu)$ be a standard Borel probability space. Then
+\[
+\ell_{p,1}(\mathbb{K}) \widehat{\otimes}_\pi L_1(\Omega, \mu; \mathbb{K}) \hookrightarrow L_{p,1}((0, 1); \mathbb{K}) \widehat{\otimes}_\pi L_1(\Omega, \mu; \mathbb{K})
+\]
+if and only if $\mu$ has a positive nonatomic part.
+\end{enumerate}
+
+\end{theorem}
+\begin{theorem}[Super-quadratic reversal for arbitrary $L_1(\Omega, \mu)$ factors when $2 < p < \infty$]
+Let $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$ and $2 < p < \infty$. For every measure space $(\Omega, \Sigma, \mu)$ (without any $\sigma$-finiteness, separability, or atomicity hypothesis) and every nonzero $\mathbb{K}$-Banach space $Y$,
+\[
+\ell_{p,1}(\mathbb{K}) \widehat{\otimes}_\pi Y \not\hookrightarrow L_{p,1}((0, 1); \mathbb{K}) \widehat{\otimes}_\pi L_1(\Omega, \mu; \mathbb{K}).
+\]
+\end{theorem}
+
+In particular, taking $(\Omega, \mu) = ((0, 1), dt)$ in Theorems 1.3 and 1.4 shows that
+\[
+\ell_{p,1}(\mathbb{K}) \widehat{\otimes}_\pi L_1(0, 1) \hookrightarrow L_{p,1}(0, 1) \widehat{\otimes}_\pi L_1(0, 1)
+\]
+holds for every $1 < p < 2$ and fails for every $2 < p < \infty$ (while $\ell_{p,1}(\mathbb{K}) \not\hookrightarrow L_{p,1}(0, 1) \widehat{\otimes}_\pi \ell_1$ holds for all $1 < p < \infty$ by Theorem 1.1).
+
+Finally, our fifth theorem establishes sharpness at the lower threshold $p = 1$, where $L_{1,1}(\mu) = L_1(\mu)$ isometrically.
+
+\begin{theorem}[Complemented embedding at the endpoint $p = 1$]
+Let $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$. The space $\ell_{1,1}(\mathbb{K})$ embeds isometrically and $1$-complementably into $L_{1,1}((0, 1); \mathbb{K})$ (via disjoint dyadic intervals $I_n = (2^{-(n+1)}, 2^{-n}) \subseteq (0, 1)$ and conditional-expectation averaging). Consequently, for every $\mathbb{K}$-Banach space $X$, $\ell_{1,1}(\mathbb{K}) \widehat{\otimes}_\pi X$ embeds isomorphically (indeed complementably) into $L_{1,1}((0, 1); \mathbb{K}) \widehat{\otimes}_\pi X$.
+\end{theorem}
+
+Table 1 summarizes the complete phase diagram for $\ell_{p,1}(\mathbb{K}) \widehat{\otimes}_\pi Y \hookrightarrow L_{p,1}((0, 1); \mathbb{K}) \widehat{\otimes}_\pi X$ across $1 \le p < \infty$.
+
+\begin{table}[htbp]
+\centering
+\caption{Phase diagram for $\ell_{p,1}(\mathbb{K}) \widehat{\otimes}_\pi Y \hookrightarrow L_{p,1}((0, 1); \mathbb{K}) \widehat{\otimes}_\pi X$ across $1 \le p < \infty$.}
+\label{tab:phase}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Exponent range & Factor $X$ (and $Y$) & Status & Reference \\
+\midrule
+$p = 1$ & Any Banach space $X$ ($Y = X$) & Holds (compl.) & Theorem 1.5 \\
+$1 < p < \infty$ (incl.\ $p = 2$) & Any $\ell_1$-FDD or $X \in \mathcal{C}_{\mathbb{K}}^{\mathrm{comp}}$ ($Y \ne 0$) & Fails & Theorems 1.1, 1.2 \\
+$1 < p < 2$ & $L_1(\Omega, \mu)$ purely atomic ($Y \ne 0$) & Fails & Theorem 1.3(2) \\
+$1 < p < 2$ & $L_1(\Omega, \mu)$ with nonatomic part ($Y = L_1(\mu)$) & Holds & Theorem 1.3(2) \\
+$2 < p < \infty$ & $L_1(\Omega, \mu)$ for any $(\Omega, \mu)$ ($Y \ne 0$) & Fails & Theorem 1.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{First-Principles Construction of \texorpdfstring{$L_{p,1}(\mu)$}{Lp,1(mu)} and Projective Tensor Products}
+
+We begin by building both Lorentz spaces $L_{p,1}(\Omega, \mu; \mathbb{K})$ and completed projective tensor products $E \widehat{\otimes}_\pi F$ of Banach spaces from first principles over $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$ and establishing their isometric functorial and Grothendieck identities.
+
+\subsection{Exact subadditivity and completeness of \texorpdfstring{$L_{p,1}(\mu)$}{Lp,1(mu)} for \texorpdfstring{$1 \le p < \infty$}{1 <= p < infty}}
+
+Let $(\Omega, \Sigma, \mu)$ be a measure space and $1 \le p < \infty$. For any function $f : \Omega \to \mathbb{K}$, define $f^*_\mu$ by (1.1) and $\|f\|_{p,1} = \int_0^\infty t^{1/p - 1} f^*_\mu(t)\, dt \in [0, \infty]$. The function $t \mapsto f^*_\mu(t)$ is nonincreasing and right-continuous on $[0, \infty)$ (hence Borel measurable), depends only on the $\mu$-almost everywhere equivalence class of $f$, satisfies $(c f)^*_\mu(t) = |c|\, f^*_\mu(t)$, and obeys the right-continuous distribution bound
+\begin{equation}\tag{2.1}
+\mu\bigl(\{\omega \in \Omega : \|f(\omega)\| > f^*_\mu(t)\}\bigr) \le t \qquad (0 \le t < \infty),
+\end{equation}
+obtained by intersecting the nested sets $\{\|f\| > f^*_\mu(t) + (n + 1)^{-1}\}$ of measure at most $t$.
+
+\begin{proposition}[Layer-cake formula, Hardy--Littlewood--Lorentz triangle inequality, and completeness]
+Let $(\Omega, \Sigma, \mu)$ be a measure space and $1 \le p < \infty$.
+
+\begin{enumerate}
+\item \textup{(Layer-cake identity.)} Writing $d_f(s) = \mu(\{\omega : \|f(\omega)\| > s\})$ for $s > 0$, one has $\{t > 0 : f^*_\mu(t) > s\} = (0, d_f(s))$ and
+\begin{equation}\tag{2.2}
+\|f\|_{p,1} = p \int_0^\infty d_f(s)^{1/p}\, ds.
+\end{equation}
+In particular, for every measurable set $E$ and scalar $c \in \mathbb{K}$, $\|c \mathbf{1}_E\|_{p,1} = |c|\, p\, \mu(E)^{1/p}$, and for every $t > 0$ one has the Chebyshev--Markov estimate $p\, t^{1/p} f^*_\mu(t) \le \|f\|_{p,1}$.
+\item \textup{(Exact triangle inequality.)} For all $\mu$-almost everywhere measurable functions $f, g : \Omega \to \mathbb{K}$,
+\begin{equation}\tag{2.3}
+\int_0^a (f + g)^*_\mu(t)\, dt \le \int_0^a f^*_\mu(t)\, dt + \int_0^a g^*_\mu(t)\, dt \qquad (0 < a < \infty),
+\end{equation}
+and consequently $\|f + g\|_{p,1} \le \|f\|_{p,1} + \|g\|_{p,1}$.
+\item \textup{(Banach space $L_{p,1}(\Omega, \mu; \mathbb{K})$.)} The space $L_{p,1}(\Omega, \mu; \mathbb{K})$ of $\mu$-almost everywhere equivalence classes $[f]$ of strongly $\mu$-measurable functions with $\|f\|_{p,1} < \infty$, equipped with $\|[f]\|_{p,1} = \|f\|_{p,1} \in [0, \infty)$, is a complete $\mathbb{K}$-Banach space. When $\mu(\Omega) < \infty$, one has the continuous inclusion $\|f\|_{L_1(\mu)} \le \mu(\Omega)^{1 - 1/p} \|f\|_{p,1}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Since $s < f^*_\mu(t)$ holds if and only if $d_f(s) > t$ (by definition of the infimum and right-continuity of $s \mapsto d_f(s)$), Tonelli's theorem on $(0, \infty) \times (0, \infty)$ yields
+\[
+\|f\|_{p,1} = \int_0^\infty t^{1/p - 1} \biggl(\int_0^\infty \mathbf{1}_{\{s < f^*_\mu(t)\}}\, ds\biggr) dt = \int_0^\infty \biggl(\int_0^{d_f(s)} t^{1/p - 1}\, dt\biggr) ds = p \int_0^\infty d_f(s)^{1/p}\, ds,
+\]
+since $\int_0^u t^{1/p - 1}\, dt = p u^{1/p}$ for every $u \in [0, \infty]$ (including $u = \infty$ by monotone exhaustion over $(0, N)$). For $f = c \mathbf{1}_E$ with $c \ne 0$, $d_f(s) = \mu(E) \mathbf{1}_{(0, |c|)}(s)$, giving $|c|\, p\, \mu(E)^{1/p}$. Monotonicity of $f^*_\mu$ on $(0, t)$ gives $f^*_\mu(t) \cdot p t^{1/p} = f^*_\mu(t) \int_0^t u^{1/p - 1}\, du \le \|f\|_{p,1}$.
+
+(2) First observe that for any $\mu$-almost everywhere measurable $h$ and measurable set $E$ with $\mu(E) \le a < \infty$, setting $r = h^*_\mu(a)$ and splitting $E$ at $r$ yields (when $r < \infty$, and trivially when $r = \infty$)
+\[\begin{aligned}
+\int_E \|h\|\, d\mu &= \int_0^\infty \mu\bigl(E \cap \{\|h\| > s\}\bigr)\, ds \le \int_0^r a\, ds + \int_r^\infty d_h(s)\, ds \\
+&= a r + \int_0^\infty d_h(r + u)\, du = \int_0^a h^*_\mu(t)\, dt,
+\end{aligned}\]
+since $d_h(s) \le a$ for all $s > r$ so that $\{t \in (0, a) : h^*_\mu(t) > s\} = (0, d_h(s))$ for $s > r$ and equals $(0, a)$ for $0 < s < r$. Conversely, given $h = f + g$ (replacing $f, g$ by genuine measurable representatives) and $a > 0$, set $r = h^*_\mu(a)$. Assume $r < \infty$ (if $r = \infty$, pick arbitrary $R > 0$ and find $E_R \subseteq \{\|h\| > R\}$ with $\mu(E_R) = a$ or $d_h(R) > a$, sending $R \to \infty$). Let $E_> = \{\|h\| > r\}$ (so $\mu(E_>) \le a$ by (2.1)) and notice that on $E_>$ one has $\|h\| - r > 0$, hence
+\[
+\int_0^a h^*_\mu(t)\, dt = a r + \int_{E_>} (\|h\| - r)\, d\mu = \int_{E_>} \|h\|\, d\mu + r \bigl(a - \mu(E_>)\bigr).
+\]
+For any $0 < \varepsilon < r$, $\mu(\{\|h\| > r - \varepsilon\}) > a$, so the difference $D_\varepsilon = \{r - \varepsilon < \|h\| \le r\}$ satisfies $\mu(E_>) + \mu(D_\varepsilon) > a$. Thus either we extract a measurable subset $F \subseteq D_\varepsilon$ with $a - \mu(E_>) \ge \mu(F)$ arbitrarily close, or more directly for any $\lambda \in [0, 1]$ we have the fractional-set Hardy bound
+\[
+\int_{E_>} \|h\|\, d\mu + \frac{a - \mu(E_>)}{\mu(D_\varepsilon)} \int_{D_\varepsilon} \|h\|\, d\mu \ge \int_{E_>} \|h\|\, d\mu + (r - \varepsilon)\bigl(a - \mu(E_>)\bigr),
+\]
+while for any $u \in \{f, g\}$ and any disjoint measurable sets $E_1, E_2$ with $\mu(E_1) + \lambda \mu(E_2) = a$ ($0 \le \lambda \le 1$), writing $\psi_u(\omega) = \mathbf{1}_{E_1}(\omega) + \lambda \mathbf{1}_{E_2}(\omega) \in [0, 1]$ with $\int \psi_u\, d\mu = a$ gives $\int \psi_u \|u\|\, d\mu = \int_0^\infty \int_{\{\|u\| > s\}} \psi_u\, d\mu\, ds \le \int_0^\infty \min(a, d_u(s))\, ds = \int_0^a u^*_\mu(t)\, dt$ (taking $\lambda = (a - \mu(E_>))/\mu(D_\varepsilon)$ when $\mu(D_\varepsilon) < \infty$, and truncating $D_\varepsilon$ along the rising sets $\{r - \varepsilon + k^{-1} < \|h\| \le r\}$ or observing that $\mu(D_\varepsilon) = \infty$ implies $f^*_\mu(a) + g^*_\mu(a) \ge r - \varepsilon$ via $\{\|f\| + \|g\| > r - \varepsilon\} \subseteq \{\|f\| > s_1\} \cup \{\|g\| > s_2\}$). Applying $\|f + g\| \le \|f\| + \|g\|$ and sending $\varepsilon \downarrow 0$ yields (2.3) without any nonatomicity or $\sigma$-finiteness assumption on $\mu$.
+
+To pass from (2.3) to $\|f + g\|_{p,1} \le \|f\|_{p,1} + \|g\|_{p,1}$, set $\alpha = 1/p \in (0, 1]$. For $p = 1$ ($\alpha = 1$), (2.3) yields the result as $a \to \infty$ by monotone convergence. For $1 < p < \infty$, the weight $w(t) = t^{\alpha - 1}$ is strictly decreasing and equals $\int_t^\infty (1 - \alpha) a^{\alpha - 2}\, da$ for every $t > 0$. Applying Tonelli's theorem together with (2.3) gives
+\[\begin{aligned}
+\|f + g\|_{p,1} &= (1 - \alpha) \int_0^\infty a^{\alpha - 2} \biggl(\int_0^a (f + g)^*_\mu(t)\, dt\biggr) da \\
+&\le (1 - \alpha) \int_0^\infty a^{\alpha - 2} \biggl(\int_0^a \bigl(f^*_\mu(t) + g^*_\mu(t)\bigr)\, dt\biggr) da = \|f\|_{p,1} + \|g\|_{p,1}.
+\end{aligned}\]
+
+(3) If $\|f\|_{p,1} = 0$, then $d_f(s) = 0$ for almost every $s > 0$, hence for all $s > 0$ by monotonicity, so $f = 0$ $\mu$-almost everywhere. Thus $L_{p,1}(\Omega, \mu; \mathbb{K})$ is a normed $\mathbb{K}$-vector space. For completeness, let $\sum_{n=0}^\infty \|u_n\|_{p,1} < \infty$ with measurable representatives $f_n$. Set $G(\omega) = \sum_{n=0}^\infty \|f_n(\omega)\| \in [0, \infty]$ and $G_N(\omega) = \sum_{n=0}^N \|f_n(\omega)\|$. By (2) and monotone convergence of $G_N^* \uparrow G^*$, $\|G\|_{p,1} \le \sum_{n=0}^\infty \|u_n\|_{p,1} < \infty$. Hence $\mu(\{G = \infty\}) = 0$, so $\sum_{n=0}^\infty f_n(\omega)$ converges absolutely in $\mathbb{K}$ to a limit $f(\omega)$ for $\mu$-almost every $\omega$, and $\bigl\|f - \sum_{n=0}^N f_n\bigr\|_{p,1} \le \bigl\|\sum_{n > N} \|f_n\|\bigr\|_{p,1} \le \sum_{n > N} \|u_n\|_{p,1} \to 0$. Finally, when $0 < \mu(\Omega) < \infty$, $f^*_\mu(t) = 0$ for $t \ge \mu(\Omega)$ and $1 \le \mu(\Omega)^{1 - 1/p} t^{1/p - 1}$ on $(0, \mu(\Omega))$, giving $\|f\|_{L_1(\mu)} = \int_0^{\mu(\Omega)} f^*_\mu(t)\, dt \le \mu(\Omega)^{1 - 1/p} \|f\|_{p,1}$.
+\end{proof}
+
+We also characterize Lorentz spaces abstractly (so that our main theorems are independent of the concrete model): a $\mathbb{K}$-Banach space $L$ \emph{realizes $L_{p,1}(\Omega, \mu; \mathbb{K})$} if there exists a surjective $\mathbb{K}$-linear map $\iota$ from the space of $\mu$-almost everywhere strongly measurable functions $f : \Omega \to \mathbb{K}$ with $\|f\|_{p,1} < \infty$ (identifying $\mu$-almost everywhere equal functions) onto $L$ satisfying $\|\iota(f)\|_L = \|f\|_{p,1}$ for every such $f$. By Proposition 2.1(3), such a space exists for every $(\Omega, \mu)$ and $1 \le p < \infty$, and any two realizations are surjectively linearly isometric.
+
+\begin{lemma}[Canonical basis, flat sums, and harmonic sums in $\ell_{p,1}(\mathbb{K})$]
+Let $1 \le p < \infty$, write $\ell_{p,1}(\mathbb{K}) = L_{p,1}(\mathbb{N}, \mathrm{count}; \mathbb{K})$, and let $e_k = [\mathbf{1}_{\{k\}}]$ for $k \in \mathbb{N}$.
+
+\begin{enumerate}
+\item \textup{(Flat sums.)} For every finite set $A \subseteq \mathbb{N}$ and unimodular scalars $(c_k)_{k \in A}$ with $|c_k| = 1$,
+\begin{equation}\tag{2.4}
+\biggl\|\sum_{k \in A} c_k e_k\biggr\|_{\ell_{p,1}} = p\, |A|^{1/p}.
+\end{equation}
+In particular, $\|e_k\|_{\ell_{p,1}} = p$ for every $k \in \mathbb{N}$.
+\item \textup{(Harmonic sums at $p = 2$.)} Set $H_M = \sum_{r=0}^{M-1} (r + 1)^{-1}$. For every $M \ge 1$, every injective map $r \mapsto k_r$ from $\{0, \dots, M - 1\}$ into $\mathbb{N}$, and all unimodular scalars $(c_r)_{r=0}^{M-1}$ with $|c_r| = 1$,
+\begin{equation}\tag{2.5}
+H_M \le \biggl\|\sum_{r=0}^{M-1} (r + 1)^{-1/2} c_r e_{k_r}\biggr\|_{\ell_{2,1}}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The function $f = \sum_{k \in A} c_k \mathbf{1}_{\{k\}}$ has $\|f(k)\| = \mathbf{1}_A(k)$, so Proposition 2.1(1) gives $\|f\|_{p,1} = p\, |A|^{1/p}$.
+
+(2) For $t \in (r, r + 1)$ with $0 \le r < M$, the subset $\{k_0, \dots, k_r\}$ has cardinality $r + 1 > t$ and every index $k_j$ ($0 \le j \le r$) satisfies $\bigl|(j + 1)^{-1/2} c_j\bigr| = (j + 1)^{-1/2} \ge (r + 1)^{-1/2}$. Thus the counting rearrangement satisfies $f^*(t) \ge (r + 1)^{-1/2}$ on $(r, r + 1)$. Integrating against $t^{-1/2}$ over $\bigsqcup_{r=0}^{M-1} (r, r + 1) \subseteq (0, \infty)$ yields
+\[\begin{aligned}
+\|f\|_{\ell_{2,1}} &\ge \sum_{r=0}^{M-1} (r + 1)^{-1/2} \int_r^{r+1} t^{-1/2}\, dt = \sum_{r=0}^{M-1} \frac{2\bigl(\sqrt{r + 1} - \sqrt{r}\bigr)}{\sqrt{r + 1}} \\
+&= \sum_{r=0}^{M-1} \frac{2}{\sqrt{r + 1}\bigl(\sqrt{r + 1} + \sqrt{r}\bigr)} \ge \sum_{r=0}^{M-1} \frac{1}{r + 1} = H_M,
+\end{aligned}\]
+since $\sqrt{r + 1} + \sqrt{r} \le 2 \sqrt{r + 1}$.
+\end{proof}
+
+\subsection{Projective tensor products, Grothendieck \texorpdfstring{$\ell_1$}{l1} and Bochner \texorpdfstring{$L_1$}{L1} identities, and \texorpdfstring{$(1/3)$}{(1/3)}-net decompositions}
+
+Let $E$ and $F$ be $\mathbb{K}$-Banach spaces. On the algebraic tensor product $E \otimes_{\mathbb{K}} F$, the \emph{projective cross-norm} (Ryan \cite[Section 2.1]{Ryan2002}) is
+\begin{equation}\tag{2.6}
+\pi(z) = \inf\biggl\{\sum_{i=1}^n \|x_i\|_E \|y_i\|_F : z = \sum_{i=1}^n x_i \otimes y_i\biggr\}.
+\end{equation}
+It is clearly a seminorm satisfying $\pi(x \otimes y) \le \|x\|_E \|y\|_F$. For any bounded $\mathbb{K}$-bilinear map $B : E \times F \to G$ into a normed $\mathbb{K}$-space $G$ (identified with a bounded linear operator $E \to \mathcal{L}(F, G)$ of norm $\|B\| = \sup_{\|x\|, \|y\| \le 1} \|B(x, y)\|$), its algebraic linearization $\widetilde{B} : E \otimes_{\mathbb{K}} F \to G$ obeys $\|\widetilde{B}(z)\|_G \le \|B\|\, \pi(z)$. Applying the Hahn--Banach norming theorem to $x \in E$ and $y \in F$ produces $\varphi \in E^*$ and $\psi \in F^*$ of norm at most $1$ with $\varphi(x) = \|x\|_E$ and $\psi(y) = \|y\|_F$, proving $\pi(x \otimes y) = \|x\|_E \|y\|_F$. Moreover, if $z \in E \otimes_{\mathbb{K}} F$ satisfies $\pi(z) = 0$, writing $z = \sum_{i=1}^m x_i \otimes y_i$ with $(y_i)_{i=1}^m$ linearly independent and extending dual coordinate functionals on $\mathrm{span}\{y_1, \dots, y_m\}$ to $F^*$ by Hahn--Banach gives $\varphi(x_i) = 0$ for all $\varphi \in E^*$, hence $x_i = 0$ and $z = 0$. Therefore $(E \otimes_{\mathbb{K}} F, \pi)$ is a normed $\mathbb{K}$-space, and its uniform completion $E \widehat{\otimes}_\pi F$ satisfies the following universal property.
+
+\begin{definition}[Completed projective tensor product]
+A $\mathbb{K}$-Banach space $P$ \emph{is a projective tensor product of $E$ and $F$} if there exists a contractive $\mathbb{K}$-bilinear map $\tau : E \to \mathcal{L}(F, P)$ (that is, $\|\tau(x)(y)\|_P \le \|x\|_E \|y\|_F$ for all $x \in E$ and $y \in F$) satisfying the universal property that for every $\mathbb{K}$-Banach space $G$ and every contractive $\mathbb{K}$-bilinear map $B : E \to \mathcal{L}(F, G)$, there exists a unique bounded $\mathbb{K}$-linear operator $\Phi : P \to G$ such that $\|\Phi\| \le 1$ and $\Phi(\tau(x)(y)) = B(x)(y)$ for all $x \in E$ and $y \in F$. (By homogeneity this extends to every bounded bilinear map $B$ with $\|\Phi\| = \|B\|$; the Hahn--Banach norming theorem yields the cross-norm identity $\|\tau(x)(y)\|_P = \|x\|_E \|y\|_F$, and uniqueness forces the linear span of $\{\tau(x)(y) : x \in E,\, y \in F\}$ to be dense in $P$.)
+\end{definition}
+
+Any two realizations of the projective tensor product of $E$ and $F$ are canonically surjectively linearly isometric, and the functor $(E, F) \mapsto E \widehat{\otimes}_\pi F$ satisfies three basic functorial properties:
+
+\begin{itemize}
+\item \emph{Symmetry and complemented functoriality.} One has $E \widehat{\otimes}_\pi F \cong F \widehat{\otimes}_\pi E$ isometrically; if $T_1 : E_1 \to E_2$ and $T_2 : F_1 \to F_2$ are bounded linear maps with bounded left inverses $P_1, P_2$, then $T_1 \widehat{\otimes}_\pi T_2 : E_1 \widehat{\otimes}_\pi F_1 \to E_2 \widehat{\otimes}_\pi F_2$ has bounded left inverse $P_1 \widehat{\otimes}_\pi P_2$, hence is a complemented isomorphic embedding.
+\item \emph{Rank-one complemented embedding.} Whenever $Y$ is nonzero, picking $y_0 \in Y$ with $y_0 \ne 0$ and a Hahn--Banach functional $\psi \in Y^*$ with $\psi(y_0) = 1$ yields the embedding $x \mapsto x \otimes y_0 : E \hookrightarrow E \widehat{\otimes}_\pi Y$ with left inverse $\mathrm{id}_E \widehat{\otimes}_\pi \psi$. Thus $E \widehat{\otimes}_\pi Y \hookrightarrow Z$ implies $E \hookrightarrow Z$.
+\end{itemize}
+
+\begin{proposition}[Grothendieck projective tensor identities for $\ell_1$-direct sums and Bochner $L_1$-spaces]
+Let $E$ be a $\mathbb{K}$-Banach space.
+
+\begin{enumerate}
+\item \textup{(Countable $\ell_1$-direct sums.)} For every sequence $(F_n)_{n \ge 0}$ of $\mathbb{K}$-Banach spaces, there is a surjective $\mathbb{K}$-linear isometry
+\begin{equation}\tag{2.7}
+E \widehat{\otimes}_\pi \biggl(\bigoplus_{n=0}^\infty F_n\biggr)_{\ell_1} \cong \biggl(\bigoplus_{n=0}^\infty \bigl(E \widehat{\otimes}_\pi F_n\bigr)\biggr)_{\ell_1}, \qquad x \otimes (y_n)_{n \ge 0} \longmapsto (x \otimes y_n)_{n \ge 0}.
+\end{equation}
+\item \textup{(Bochner $L_1$-spaces; Ryan [9, Example 2.19].)} For every measure space $(\Omega, \Sigma, \mu)$, there is a surjective $\mathbb{K}$-linear isometry
+\begin{equation}\tag{2.8}
+E \widehat{\otimes}_\pi L_1(\Omega, \mu; \mathbb{K}) \cong L_1(\Omega, \mu; E), \qquad x \otimes g \longmapsto \bigl(\omega \mapsto g(\omega)\, x\bigr).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) The bilinear map $(x, y) \mapsto (x \otimes y_n)_{n \ge 0}$ has norm at most $1$ because $\sum_{n=0}^\infty \|x \otimes y_n\|_\pi = \|x\|_E \sum_{n=0}^\infty \|y_n\|_{F_n}$, so Definition 2.3 induces a contractive linear map $\Phi$. Conversely, on the $n$-th summand the bilinear map $(x, y_n) \mapsto x \otimes \iota_n(y_n)$ is contractive and yields $\Psi_n : E \widehat{\otimes}_\pi F_n \to E \widehat{\otimes}_\pi \bigl(\bigoplus_m F_m\bigr)_{\ell_1}$ with $\|\Psi_n\| \le 1$; summing $\Psi((z_n)_n) = \sum_{n=0}^\infty \Psi_n(z_n)$ in the complete space gives a contractive two-sided inverse checked on simple tensors and finite coordinate injections.
+
+(2) The bilinear map $B(x)(g) = (\omega \mapsto g(\omega) x)$ has $\|B(x)(g)\|_{L_1(\mu; E)} = \|x\|_E \|g\|_{L_1(\mu)}$, inducing a contractive map $\Phi : E \widehat{\otimes}_\pi L_1(\mu; \mathbb{K}) \to L_1(\mu; E)$. For the inverse, on the subspace of $\mu$-integrable simple functions $s : \Omega \to E$ (with finite range and $\mu(s^{-1}(\{v\})) < \infty$ for every $v \ne 0$), define
+\[
+\Psi_0(s) = \sum_{v \in s(\Omega) \setminus \{0\}} v \otimes [\mathbf{1}_{s^{-1}(\{v\})}] \in E \widehat{\otimes}_\pi L_1(\mu; \mathbb{K}).
+\]
+Refining along common fiber partitions shows that $\Psi_0$ is $\mathbb{K}$-linear, satisfies $\|\Psi_0(s)\|_\pi \le \sum_{v \ne 0} \|v\|_E\, \mu(s^{-1}(\{v\})) = \|s\|_{L_1(\mu; E)}$, and obeys $\Phi(\Psi_0(s)) = [s]$ and $\Psi_0(x \mathbf{1}_S) = x \otimes [\mathbf{1}_S]$ whenever $S$ is measurable with $\mu(S) < \infty$. Since integrable simple functions are dense in $L_1(\Omega, \mu; E)$, $\Psi_0$ extends uniquely by uniform continuity to a contractive linear map $\Psi : L_1(\Omega, \mu; E) \to E \widehat{\otimes}_\pi L_1(\mu; \mathbb{K})$ with $\Phi \circ \Psi = \mathrm{id}$. Checking $\Psi(\Phi(x \otimes [\mathbf{1}_S])) = x \otimes [\mathbf{1}_S]$ and invoking density of integrable simple functions in $L_1(\Omega, \mu; \mathbb{K})$ together with total density of elementary tensors gives $\Psi \circ \Phi = \mathrm{id}$. Because both $\Phi$ and $\Psi$ are contractive, $\Phi$ is a surjective linear isometry.
+\end{proof}
+
+To control finite-dimensional projective tensor blocks $E \widehat{\otimes}_\pi F$ uniformly in $\dim_{\mathbb{K}} F$, we avoid coordinate bases entirely and use a compactness $(1/3)$-net expansion on the unit sphere $S_F$ of $F$, which turns the second tensor factor into a data-independent finite list of unit vectors with dimension-free factor $2$.
+
+\begin{lemma}[Dimension-free projective decomposition with data-independent unit vectors]
+Let $E$ and $F$ be $\mathbb{K}$-Banach spaces with $\dim_{\mathbb{K}} F < \infty$. There exist $L \in \mathbb{N}$ and unit vectors $y_0, \dots, y_{L-1} \in F$ ($\|y_l\|_F = 1$), depending only on $F$, such that every $z \in E \widehat{\otimes}_\pi F$ admits a representation
+\begin{equation}\tag{2.9}
+z = \sum_{l=0}^{L-1} g_l \otimes y_l \qquad \text{with} \qquad g_0, \dots, g_{L-1} \in E \quad \text{and} \quad \sum_{l=0}^{L-1} \|g_l\|_E \le 4 \|z\|_\pi \quad \text{(indeed } \le 2 \|z\|_\pi\text{)}.
+\end{equation}
+Consequently, for any vectors $z_0, \dots, z_{M-1} \in E \widehat{\otimes}_\pi F$ written as $z_r = \sum_{l=0}^{L-1} g_{r, l} \otimes y_l$ and any scalars $c_0, \dots, c_{M-1} \in \mathbb{K}$,
+\begin{equation}\tag{2.10}
+\biggl\|\sum_{r=0}^{M-1} c_r z_r\biggr\|_\pi \le \sum_{l=0}^{L-1} \biggl\|\sum_{r=0}^{M-1} c_r g_{r, l}\biggr\|_E.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\{y_0, \dots, y_{L-1}\}$ be a finite $(1/3)$-net of the compact unit sphere $S_F = \{y \in F : \|y\|_F = 1\}$ (when $F = \{0\}$, take $L = 0$). Then every unit vector $y \in S_F$ admits a convergent geometric expansion $y = \sum_{s=0}^\infty \alpha_s y_{l(s)}$ with $|\alpha_s| \le (1/3)^s$ and $l(s) \in \{0, \dots, L - 1\}$: pick $y_{l(0)}$ with $\|y - y_{l(0)}\|_F \le 1/3$, set $r_1 = y - y_{l(0)}$ ($\|r_1\|_F \le 1/3$), if $r_1 \ne 0$ approximate $r_1 / \|r_1\|_F$ within $1/3$ by $y_{l(1)}$ so $\|r_1 - \|r_1\|_F y_{l(1)}\|_F \le (1/3)^2$, and iterate, obtaining $\sum_{s=0}^\infty |\alpha_s| \le \sum_{s=0}^\infty 3^{-s} = 3/2$. Now let $z \in E \widehat{\otimes}_\pi F$ be arbitrary. If $z = 0$, take $g_l = 0$. If $z \ne 0$, since $E \otimes_{\mathbb{K}} F$ is dense in $E \widehat{\otimes}_\pi F$ with the cross-norm (2.6), successive geometric approximation writes $z = \sum_{k=0}^\infty u_k \otimes v_k$ with $\|v_k\|_F = 1$ and $\sum_{k=0}^\infty \|u_k\|_E \le (4/3) \|z\|_\pi$ (at each step choose a finite representation of the remainder of projective cost at most $(7/6)$ of its norm, absorbing a $(1/6)$-tail geometrically). Substituting the $(1/3)$-net expansion $v_k = \sum_{s=0}^\infty \alpha_{k, s} y_{l(k, s)}$ and collecting terms with the same index $l \in \{0, \dots, L - 1\}$ defines
+\[
+g_l = \sum_{(k, s) : l(k, s) = l} \alpha_{k, s} u_k \in E,
+\]
+which converges absolutely in the complete space $E$, satisfies $z = \sum_{l=0}^{L-1} g_l \otimes y_l$ by absolute convergence of $\sum_{k, s} \|\alpha_{k, s} u_k\|_E \|y_{l(k, s)}\|_F$, and fulfills the completely dimension-free bound
+\[
+\sum_{l=0}^{L-1} \|g_l\|_E \le \sum_{k=0}^\infty \|u_k\|_E \sum_{s=0}^\infty |\alpha_{k, s}| \le \frac{3}{2} \cdot \frac{4}{3} \|z\|_\pi = 2 \|z\|_\pi \le 4 \|z\|_\pi.
+\]
+Here $L$ and $(y_l)_{l=0}^{L-1}$ depend only on $F$ (and not on $z$ or $E$), and the factor $4$ is independent of $\dim_{\mathbb{K}} F$. Bilinearity and the triangle inequality give $\bigl\|\sum_{r=0}^{M-1} c_r z_r\bigr\|_\pi = \bigl\|\sum_{l=0}^{L-1} (\sum_r c_r g_{r, l}) \otimes y_l\bigr\|_\pi \le \sum_{l=0}^{L-1} \bigl\|\sum_r c_r g_{r, l}\bigr\|_E$ since $\|y_l\|_F = 1$.
+\end{proof}
+
+Lemma 2.5 is what resolves the unbounded-dimension obstacle: for each intermediate coordinate $m \in [N, N')$, the single finite set $\{y_{m, 0}, \dots, y_{m, L_m - 1}\} \subseteq S_{F_m}$ is fixed \emph{independently of $k$}, so every $T_m(e_k) = \sum_{l=0}^{L_m - 1} g_{m, k, l} \otimes y_{m, l}$ shares the same finite index set $l \in \{0, \dots, L_m - 1\}$ (permitting diagonal subsequence extraction and joint equi-integrability truncation once $M$ and $N'$ are chosen), yet the total norm $\sum_{m=N}^{N'-1} \sum_{l=0}^{L_m - 1} \|g_{m, k, l}\|_{p,1} \le 4 \sum_{m=N}^{N'-1} \|T_m e_k\|_\pi < 4 \varepsilon$ incurs \emph{zero} dependence on $\dim_{\mathbb{K}} F_m$ or $L_m$.
+
+\begin{lemma}[Flattening the stabilization class $\mathcal{C}_{\mathbb{K}}^{\mathrm{comp}}$]
+Let $E$ be any $\mathbb{K}$-Banach space and let $X \in \mathcal{C}_{\mathbb{K}}^{\mathrm{comp}}$. Then there exists a sequence $(F_m)_{m \ge 0}$ of finite-dimensional $\mathbb{K}$-Banach spaces such that $E \widehat{\otimes}_\pi X$ embeds complementably into $\bigl(\bigoplus_{m=0}^\infty (E \widehat{\otimes}_\pi F_m)\bigr)_{\ell_1}$.
+\end{lemma}
+
+\begin{proof}
+By definition of $\mathcal{C}_{\mathbb{K}}^{\mathrm{comp}}$, $X$ embeds complementably into $\bigl(\bigoplus_{m=0}^\infty F_m\bigr)_{\ell_1}$ for some sequence $(F_m)_{m \ge 0}$ of finite-dimensional $\mathbb{K}$-Banach spaces (and the class $\mathcal{C}_{\mathbb{K}}^{\mathrm{comp}}$ contains all finite-dimensional spaces, all spaces with an $\ell_1$-FDD, and is closed under complemented subspaces and uniformly complemented countable $\ell_1$-direct sums via $\mathbb{N} \simeq \mathbb{N} \times \mathbb{N}$). Complemented functoriality gives a complemented embedding of $E \widehat{\otimes}_\pi X$ into $E \widehat{\otimes}_\pi \bigl(\bigoplus_{m=0}^\infty F_m\bigr)_{\ell_1}$, and composing with the surjective linear isometry (2.7) of Proposition 2.4(1) concludes.
+\end{proof}
+
+\section{Three Nonreflexive Analytic Lemmas Along the Basis of \texorpdfstring{$\ell_{p,1}$}{lp,1}}
+
+In this section we establish the three analytic ingredients that replace reflexivity of $\ell_{p,q}$ at $q = 1$: uniform additive $\ell_1$-tail vanishing (Lemma 3.1), real/complex Rademacher and fourth-moment Khintchine inequalities (Lemma 3.2), and Bochner $L_{p,1}$-equi-integrability (Lemma 3.3).
+
+\subsection{Gliding-hump uniform \texorpdfstring{$\ell_1$}{l1}-tail vanishing}
+
+\begin{lemma}[Uniform $\ell_1$-tail decay along $(e_k)_{k \ge 0}$]
+Let $1 < p < \infty$, let $(B_m)_{m \ge 0}$ be any sequence of $\mathbb{K}$-Banach spaces, and let $T : \ell_{p,1}(\mathbb{K}) \to \bigl(\bigoplus_{m=0}^\infty B_m\bigr)_{\ell_1}$ be a bounded $\mathbb{K}$-linear operator with coordinate projections $T_m x = (T x)_m \in B_m$. Then
+\begin{equation}\tag{3.1}
+\lim_{N \to \infty}\, \limsup_{k \to \infty} \sum_{m=N}^\infty \|T_m e_k\|_{B_m} = 0.
+\end{equation}
+Equivalently, setting $\eta_N = \limsup_{k \to \infty} \sum_{m=N}^\infty \|T_m e_k\|_{B_m}$, one has $\eta_N \downarrow 0$ as $N \to \infty$; hence for every $\varepsilon > 0$ and $N_0 \in \mathbb{N}$, there exist $N \ge N_0$ and $K \in \mathbb{N}$ such that $\sum_{m=N}^\infty \|T_m e_k\|_{B_m} < \varepsilon$ for all $k \ge K$.
+\end{lemma}
+
+\begin{proof}
+For each $k$, $\sum_{m=N}^\infty \|T_m e_k\|_{B_m} \le \|T e_k\| \le p \|T\|$, so the sequence $(\eta_N)_{N \ge 0}$ is nonincreasing and bounded in $[0, p \|T\|]$. Set $\eta_\infty = \inf_{N \ge 0} \eta_N \ge 0$ and assume for contradiction that $\eta_\infty > 0$. Because $1/p < 1$, we have $M^{1/p - 1} \to 0$ as $M \to \infty$, so we may choose an integer $M \ge 1$ such that
+\begin{equation}\tag{3.2}
+p \|T\| M^{1/p} < \frac{\eta_\infty}{2}\, M.
+\end{equation}
+Set $\delta = \eta_\infty / 10 > 0$. Choose $N_0 \in \mathbb{N}$ such that $\eta_{N_0} < \eta_\infty + \delta$. We construct inductively strictly increasing indices $k_0 < k_1 < \dots < k_{M-1}$ and cutoffs $N_0 < N_1 < \dots < N_M$ as follows. Having chosen $N_r \ge N_0$, we have $\eta_{N_r} \ge \eta_\infty > \eta_\infty - \delta$, so there exist infinitely many $k$ with $\sum_{m = N_r}^\infty \|T_m e_k\|_{B_m} > \eta_\infty - \delta$; meanwhile $\eta_{N_0} < \eta_\infty + \delta$ means that all sufficiently large $k$ satisfy $\sum_{m = N_0}^\infty \|T_m e_k\|_{B_m} < \eta_\infty + \delta$. Pick $k_r$ exceeding all previous $k_j$ ($j < r$) such that simultaneously
+\[
+\sum_{m = N_r}^\infty \|T_m e_{k_r}\|_{B_m} > \eta_\infty - \delta \qquad \text{and} \qquad \sum_{m = N_0}^\infty \|T_m e_{k_r}\|_{B_m} < \eta_\infty + \delta.
+\]
+By convergence of the series $\sum_{m=0}^\infty \|T_m e_{k_r}\|_{B_m}$, choose $N_{r+1} > N_r$ such that $\sum_{m = N_{r+1}}^\infty \|T_m e_{k_r}\|_{B_m} < \delta$. Then on the window $I_r = [N_r, N_{r+1})$ we have
+\[
+\sum_{m \in I_r} \|T_m e_{k_r}\|_{B_m} > \eta_\infty - 2 \delta, \qquad \sum_{m \in [N_0, \infty) \setminus I_r} \|T_m e_{k_r}\|_{B_m} = \sum_{m = N_0}^\infty \|T_m e_{k_r}\|_{B_m} - \sum_{m \in I_r} \|T_m e_{k_r}\|_{B_m} < 3 \delta.
+\]
+Now form the flat vector $x = \sum_{r=0}^{M-1} e_{k_r} \in \ell_{p,1}(\mathbb{K})$. By Lemma 2.2(1), $\|x\|_{\ell_{p,1}} = p M^{1/p}$, so $\|T x\| \le p \|T\| M^{1/p}$. On the other hand, the windows $I_0, \dots, I_{M-1} \subseteq [N_0, \infty)$ are pairwise disjoint, so summing over $r$ and applying the reverse triangle inequality on each $I_r$ and Tonelli-Fubini interchange on the off-diagonal terms gives
+\[\begin{aligned}
+\|T x\| &\ge \sum_{r=0}^{M-1} \sum_{m \in I_r} \|T_m x\|_{B_m} \ge \sum_{r=0}^{M-1} \sum_{m \in I_r} \|T_m e_{k_r}\|_{B_m} - \sum_{s=0}^{M-1} \sum_{r \ne s} \sum_{m \in I_r} \|T_m e_{k_s}\|_{B_m} \\
+&\ge M(\eta_\infty - 2 \delta) - M(3 \delta) = M(\eta_\infty - 5 \delta) = \frac{\eta_\infty}{2}\, M,
+\end{aligned}\]
+contradicting (3.2). Note that every coordinate space $B_m$ is completely arbitrary (even infinite-dimensional), and the tail bound $\sum_{m \ge N} \|T_m e_k\|_{B_m} < \varepsilon$ is uniform in all $k \ge K$: shifting the cutoff slightly higher to absorb the finitely many indices $k < K$ yields in fact $\lim_{N \to \infty} \sup_{k \in \mathbb{N}} \sum_{m=N}^\infty \|T_m e_k\|_{B_m} = 0$.
+\end{proof}
+
+\subsection{Discrete Rademacher averages and Szarek--Khintchine moment bounds}
+
+For $M \in \mathbb{N}$ and $\Phi : \{0, 1\}^M \to \mathbb{R}$, denote the uniform Rademacher average by $\mathbb{E}_\sigma[\Phi(\sigma)] = 2^{-M} \sum_{\sigma \in \{0, 1\}^M} \Phi(\sigma)$, with signs $\varepsilon_r(\sigma) = (-1)^{\sigma_r} \in \{\pm 1\} \subseteq \mathbb{K}$.
+
+\begin{lemma}[Contraction, second and fourth moments, and $L_1$-Khintchine lower bound]
+Let $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$ and $M \in \mathbb{N}$.
+
+\begin{enumerate}
+\item \textup{(Single-vector lower bound.)} In any normed $\mathbb{K}$-space $E$, for all $v_0, \dots, v_{M-1} \in E$ and every $r_0$, $\mathbb{E}_\sigma\bigl[\bigl\|\sum_r \varepsilon_r(\sigma) v_r\bigr\|_E\bigr] \ge \|v_{r_0}\|_E$.
+\item \textup{(Exact $L_2$-orthogonality.)} For all $z_0, \dots, z_{M-1} \in \mathbb{K}$, $\mathbb{E}_\sigma\bigl[\bigl|\sum_r \varepsilon_r(\sigma) z_r\bigr|^2\bigr] = \sum_{r=0}^{M-1} |z_r|^2$.
+\item \textup{(Fourth-moment inequality.)} For all $z_0, \dots, z_{M-1} \in \mathbb{K}$, $\mathbb{E}_\sigma\bigl[\bigl|\sum_r \varepsilon_r(\sigma) z_r\bigr|^4\bigr] \le 3 \bigl(\sum_{r=0}^{M-1} |z_r|^2\bigr)^2$.
+\item \textup{(Khintchine $L_1$ lower bound and vector Minkowski consequence.)} For all $z_0, \dots, z_{M-1} \in \mathbb{K}$,
+\begin{equation}\tag{3.3}
+\frac{1}{\sqrt{3}} \biggl(\sum_{r=0}^{M-1} |z_r|^2\biggr)^{1/2} \le \mathbb{E}_\sigma\biggl[\biggl|\sum_{r=0}^{M-1} \varepsilon_r(\sigma) z_r\biggr|\biggr] \le \biggl(\sum_{r=0}^{M-1} |z_r|^2\biggr)^{1/2}.
+\end{equation}
+Moreover, for any measure space $(\Omega, \mu)$ and $\mu$-integrable functions $f_0, \dots, f_{M-1} : \Omega \to \mathbb{R}$, $\bigl(\sum_{r=0}^{M-1} (\int_\Omega |f_r|\, d\mu)^2\bigr)^{1/2} \le \int_\Omega \bigl(\sum_{r=0}^{M-1} f_r(\omega)^2\bigr)^{1/2}\, d\mu$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Pair $\sigma$ with the configuration $\sigma^{(r_0)}$ obtained by flipping $\sigma_{r_0}$: $2 \|v_{r_0}\|_E \le \|S(\sigma)\| + \|S(\sigma^{(r_0)})\|$, and average.
+
+(2) Induct on $M$ using the parallelogram identity $|u + w|^2 + |u - w|^2 = 2(|u|^2 + |w|^2)$ in $\mathbb{K}$ (expanding $|z|^2 = (\mathrm{Re}\, z)^2 + (\mathrm{Im}\, z)^2$).
+
+(3) Induct on $M$. Writing $u = \sum_{r < M-1} \varepsilon_r z_r$ and $w = z_{M-1}$, real and imaginary decomposition gives
+\[
+\frac{|u + w|^4 + |u - w|^4}{2} = |u|^4 + |w|^4 + 2 |u|^2 |w|^2 + 4 \bigl(\mathrm{Re}(u \overline{w})\bigr)^2 \le |u|^4 + 6 |u|^2 |w|^2 + |w|^4.
+\]
+Averaging over the first $M - 1$ signs and applying the inductive hypothesis and (2) gives at most $3 S^2 + 6 S |w|^2 + |w|^4 \le 3 (S + |w|^2)^2$ where $S = \sum_{r < M-1} |z_r|^2$.
+
+(4) The upper bound follows from Cauchy--Schwarz and (2). For the lower bound, write $Z = \bigl|\sum_r \varepsilon_r z_r\bigr|$; by Holder's inequality with conjugate exponents $(3/2, 3)$ on $Z^2 = Z^{2/3} Z^{4/3}$, we have $\mathbb{E}[Z^2] \le (\mathbb{E}[Z])^{2/3} (\mathbb{E}[Z^4])^{1/3}$, so $(\mathbb{E}[Z^2])^{3/2} \le \mathbb{E}[Z]\, (\mathbb{E}[Z^4])^{1/2} \le \sqrt{3}\, \mathbb{E}[Z]\, \mathbb{E}[Z^2]$ by (3), which simplifies to (3.3) using (2). For the integral Minkowski inequality, let $I_r = \int_\Omega |f_r|\, d\mu$ and assume $N = (\sum_r I_r^2)^{1/2} > 0$; multiplying by $I_r / N$, summing over $r$, integrating, and applying pointwise Cauchy--Schwarz yields $N = \int_\Omega \sum_r (I_r / N) |f_r(\omega)|\, d\mu \le \int_\Omega (\sum_r f_r(\omega)^2)^{1/2}\, d\mu$.
+\end{proof}
+
+\subsection{Bochner \texorpdfstring{$L_{p,1}$}{Lp,1}-equi-integrability along the canonical basis}
+
+For $1 < p < \infty$, $\delta > 0$, and $g \in L_{p,1}((0, 1); \mathbb{K})$, define the rearrangement head-tail functional
+\begin{equation}\tag{3.4}
+\Theta_{p, \delta}(g) = \int_0^\delta t^{1/p - 1} g^*(t)\, dt \in [0, \|g\|_{p,1}].
+\end{equation}
+Here $g^*$ is the rearrangement with respect to restricted Lebesgue measure $\mu_I$ on $(0, 1)$. By (2.3) and integration by parts against $(1 - 1/p) a^{1/p - 2}$ on $(0, \delta)$ plus $\delta^{1/p - 1}$ at $a = \delta$, $\Theta_{p, \delta}$ is subadditive and satisfies $|\Theta_{p, \delta}(g_1) - \Theta_{p, \delta}(g_2)| \le \Theta_{p, \delta}(g_1 - g_2) \le \|g_1 - g_2\|_{p,1}$. In particular, $g \mapsto \Theta_{p, \delta}(g)$ is $1$-Lipschitz on $L_{p,1}(0, 1)$, so $\omega \mapsto \Theta_{p, \delta}(f(\omega))$ is $\mu$-integrable for every $f \in L_1\bigl(\Omega, \mu; L_{p,1}(0, 1)\bigr)$, and by dominated convergence $\lim_{\delta \downarrow 0} \int_\Omega \Theta_{p, \delta}(f(\omega))\, d\mu = 0$ for each individual $f$. The next lemma upgrades this pointwise decay to \emph{uniform} decay across the entire canonical basis $(S e_k)_{k \ge 0}$.
+
+\begin{lemma}[Uniform Bochner $L_{p,1}$-equi-integrability]
+Let $1 < p < \infty$, let $(\Omega, \Sigma, \mu)$ be any measure space, and let $S : \ell_{p,1}(\mathbb{K}) \to L_1\bigl(\Omega, \mu; L_{p,1}((0, 1); \mathbb{K})\bigr)$ be a bounded $\mathbb{K}$-linear operator. Then
+\begin{equation}\tag{3.5}
+\lim_{\delta \downarrow 0}\, \sup_{k \in \mathbb{N}} \int_\Omega \Theta_{p, \delta}\bigl((S e_k)(\omega)\bigr)\, d\mu(\omega) = 0.
+\end{equation}
+Specializing to a point mass $\mu = \delta_0$, every bounded $\mathbb{K}$-linear operator $S : \ell_{p,1}(\mathbb{K}) \to L_{p,1}((0, 1); \mathbb{K})$ satisfies $\lim_{\delta \downarrow 0} \sup_{k \in \mathbb{N}} \Theta_{p, \delta}(S e_k) = 0$.
+\end{lemma}
+
+\begin{proof}
+Because $0 \le \int_\Omega \Theta_{p, \delta}(S e_k)\, d\mu$ is nondecreasing in $\delta$ and decays to $0$ as $\delta \downarrow 0$ for each fixed $k$, suppose for contradiction that there exists $\gamma > 0$ such that for every $\delta > 0$ one can find $k \in \mathbb{N}$ with $\int_\Omega \Theta_{p, \delta}(S e_k)\, d\mu \ge \gamma$. Since $1/p < 1$, pick $m \ge 1$ so large that
+\begin{equation}\tag{3.6}
+(\|S\| + 1)\, p\, m^{1/p} < \frac{\gamma}{8}\, m.
+\end{equation}
+
+The key pointwise concavity mechanism is the inequality $(d' + b)^{1/p} - b^{1/p} \ge (d' + \eta)^{1/p} - \eta^{1/p}$ for $0 < 1/p < 1$, $d' \ge 0$, and $0 \le b \le \eta$ (proved by integrating $(1/p) u^{1/p - 1}$ over $[b, b + d']$ and $[\eta, \eta + d']$). Define the regularized layer-cake integrand $\psi(d, \eta) = (\max(d, \eta))^{1/p} - \eta^{1/p} \ge 0$, which is decreasing in $\eta \ge 0$, satisfies $\psi(d, \eta) \le (d' + b)^{1/p} - b^{1/p}$ whenever $0 \le b \le \eta$ and $d - \eta \le d'$, and yields by monotone convergence as $\eta \downarrow 0$ the functional
+\[
+\Psi(g, E, \eta) = p \int_0^\infty \psi\bigl(\mu_I(E \cap \{\|g\| > s\}),\, \eta\bigr)\, ds \uparrow \|\mathbf{1}_E g\|_{p,1} \qquad (\eta \downarrow 0).
+\]
+Moreover, for any $g \in L_{p,1}(0, 1)$ and $\delta \in (0, 1)$, setting $r = g^*(\sqrt{\delta})$ and $E = \{\|g\| > r\}$ gives $\mu_I(E) \le \sqrt{\delta}$ by (2.1), while for every $t \in (0, \delta)$ either $g^*(t) > r$ (in which case $(\mathbf{1}_E g)^*(t) = g^*(t)$) or $g^*(t) \le r$; combining with the Chebyshev--Markov bound $p \delta^{1/(2 p)} r \le \|g\|_{p,1}$ yields
+\begin{equation}\tag{3.7}
+\Theta_{p, \delta}(g) \le \|\mathbf{1}_E g\|_{p,1} + p\, \delta^{1/p} r \le \|\mathbf{1}_E g\|_{p,1} + \delta^{1/(2 p)} \|g\|_{p,1}.
+\end{equation}
+
+We now show that for any $v_0, \dots, v_{m-1} \in L_{p,1}(0, 1)$, measurable sets $E_0, \dots, E_{m-1} \subseteq (0, 1)$ with $\mu_I(E_r) \le a_r$ ($a_r > 0$), writing $\eta_r = \sum_{l > r} a_l$, one has the reverse-disjointified Rademacher lower bound
+\begin{equation}\tag{3.8}
+\sum_{r=0}^{m-1} \Psi(v_r, E_r, \eta_r) \le \mathbb{E}_\sigma\biggl[\biggl\|\sum_{r=0}^{m-1} \varepsilon_r(\sigma) v_r\biggr\|_{p,1}\biggr].
+\end{equation}
+Indeed, define pairwise disjoint measurable sets $A_r = E_r \setminus \bigcup_{l > r} E_l$ for $0 \le r < m$. Let $H(t) = \mathbb{E}_\sigma\bigl[\bigl\|\sum_r \varepsilon_r(\sigma) v_r(t)\bigr\|\bigr]$. By Lemma 3.2(1), $H(t) \ge \|v_r(t)\|$ for every $r$ and every $t$; hence for every $s > 0$, setting $d'_r(s) = \mu_I(A_r \cap \{\|v_r\| > s\})$, pairwise disjointness of the $A_r$ implies $\mu_I(\{H > s\}) \ge \sum_{r=0}^{m-1} d'_r(s)$. On the other hand, $d'_r(s) \le \mu_I(E_r) \le a_r$ (so $b_r(s) = \sum_{l > r} d'_l(s) \le \eta_r$) and $\mu_I(E_r \cap \{\|v_r\| > s\}) - \eta_r \le d'_r(s)$ (since $\mu_I(\bigcup_{l > r} E_l) \le \eta_r$). Summing $\psi(\mu_I(E_r \cap \{\|v_r\| > s\}), \eta_r) \le (d'_r(s) + b_r(s))^{1/p} - b_r(s)^{1/p}$ telescopes identically to $\bigl(\sum_{r=0}^{m-1} d'_r(s)\bigr)^{1/p} \le \mu_I(\{H > s\})^{1/p}$. Integrating against $p\, ds$ on $(0, \infty)$ and applying Proposition 2.1(1)-(2) gives
+\[
+\sum_{r=0}^{m-1} \Psi(v_r, E_r, \eta_r) \le \|H\|_{p,1} \le \mathbb{E}_\sigma\biggl[\biggl\|\sum_{r=0}^{m-1} \varepsilon_r(\sigma) v_r\biggr\|_{p,1}\biggr].
+\]
+
+Using (3.7) and monotone convergence of $\Psi(\cdot, \cdot, \eta)$, construct inductively $m$ distinct indices $k_0, \dots, k_{m-1}$, integrable simple functions $s_r : \Omega \to L_{p,1}(0, 1)$ with $\|S e_{k_r} - [s_r]\|_{L_1} < \min\bigl(\gamma / (16 m), \gamma / 8\bigr)$, measurable-set assignments $v \mapsto E_r(v)$ (with $E_r(0) = \emptyset$ and $\mu_I(E_r(v)) \le a_r$), and thresholds $\tau_r > 0$ such that $a_l \le \min_{r < l} \tau_r / 2^{l - r}$ and
+\[
+\sum_{v \in s_r(\Omega)} \mu\bigl(s_r^{-1}(\{v\})\bigr)\, \Psi(v, E_r(v), \eta) \ge \frac{\gamma}{4} \qquad (0 \le \eta \le \tau_r).
+\]
+Specifically, at step $r$, choose $\delta_r > 0$ small enough that (i) $\sqrt{\delta_r}$ satisfies the prescribed upper bound on $a_r$, (ii) $\delta_r^{1/(2 p)} (p \|S\| + \gamma) \le \gamma / 4$, and (iii) $\int_\Omega \Theta_{p, \delta_r}(S e_k)\, d\mu < \gamma$ for every previously chosen $k \in \{k_0, \dots, k_{r-1}\}$; pick $k_r$ with $\int_\Omega \Theta_{p, \delta_r}(S e_{k_r})\, d\mu \ge \gamma$ (automatically fresh by (iii)), approximate $S e_{k_r}$ by $s_r$ so $\int_\Omega \Theta_{p, \delta_r}(s_r(\omega))\, d\mu \ge 7 \gamma / 8$, apply (3.7) on each nonzero value $v$ in the finite range of $s_r$ with $a_r = \sqrt{\delta_r}$ to obtain $\sum_{v \in s_r(\Omega)} \mu(s_r^{-1}(\{v\})) \|\mathbf{1}_{E_r(v)} v\|_{p,1} \ge \gamma / 2$, and pick $\tau_r > 0$ via $\Psi(v, E_r(v), \eta) \uparrow \|\mathbf{1}_{E_r(v)} v\|_{p,1}$ on the finite set $s_r(\Omega)$. Then $\eta_r = \sum_{l > r} a_l \le \tau_r \sum_{d=1}^\infty 2^{-d} = \tau_r$ for every $r$. Integrating (3.8) over $\omega \in \Omega$ gives
+\[
+\frac{\gamma}{4}\, m \le \sum_{r=0}^{m-1} \int_\Omega \Psi\bigl(s_r(\omega), E_r(s_r(\omega)), \eta_r\bigr)\, d\mu(\omega) \le \mathbb{E}_\sigma\biggl[\biggl\|\sum_{r=0}^{m-1} \varepsilon_r(\sigma) [s_r]\biggr\|_{L_1}\biggr] \le \|S\|\, p\, m^{1/p} + \frac{\gamma}{16},
+\]
+where the final inequality uses Lemma 2.2(1) and $m \cdot \gamma / (16 m) = \gamma / 16$. Since $m \ge 1$, this yields $\|S\| p m^{1/p} \ge (3 \gamma / 16) m > (\gamma / 8) m$, contradicting (3.6).
+\end{proof}
+
+\section{Proofs of Theorems 1.1, 1.2, and 1.4}
+
+\subsection{Dyadic level-set Rademacher estimates for \texorpdfstring{$1 < p \le 2$}{1 < p <= 2} and the super-quadratic Bochner \texorpdfstring{$L_1$}{L1} obstruction}
+
+For a measurable function $g : (0, 1) \to \mathbb{K}$ and an integer $j \in \mathbb{Z}$, define its $j$-th dyadic level set and measure by
+\begin{equation}\tag{4.1}
+D_j(g) = \bigl\{t \in (0, 1) : 2^j < \|g(t)\| \le 2^{j+1}\bigr\}, \qquad d_j(g) = \mu_I\bigl(D_j(g)\bigr) \in [0, 1].
+\end{equation}
+Because $g \mathbf{1}_{D_j(g)}$ is dominated pointwise by $2^{j+1} \mathbf{1}_{D_j(g)}$, while across all $j \in \mathbb{Z}$ we can estimate (2.2) from below on each interval $(2^{j-1}, 2^j]$ of length $2^{j-1}$ using $d_g(s) \ge d_j(g)$, we obtain for every $g \in L_{p,1}(0, 1)$ and every finite set $F \subseteq \mathbb{Z}$:
+\begin{equation}\tag{4.2}
+\sum_{j \in F} 2^j\, d_j(g)^{1/p} \le \frac{2}{p}\, \|g\|_{p,1} \le 2 \|g\|_{p,1}.
+\end{equation}
+Conversely, whenever $\|g(t)\| \le 2^{J_1}$ on $(0, 1)$ and $J_0, J_1 \in \mathbb{N}$, splitting $g(t)$ into $\{\|g(t)\| \le 2^{-J_1}\}$ and $\bigsqcup_{j = -J_1}^{J_1 - 1} D_j(g)$ gives
+\begin{equation}\tag{4.3}
+\|g(t)\| \le 2^{-J_1} + \sum_{j = -J_1}^{J_1 - 1} \|g(t)\|\, \mathbf{1}_{D_j(g)}(t).
+\end{equation}
+
+To treat $1 < p < 2$ and $p = 2$ uniformly, define the test weights $w_{p, r}$ and primary norm scale $\Lambda_p(M)$ for $M \ge 1$ by
+\begin{equation}\tag{4.4}
+w_{p, r} = \begin{cases} 1 & (p \ne 2), \\ (r + 1)^{-1/2} & (p = 2), \end{cases} \qquad \Lambda_p(M) = \begin{cases} M^{1/p} & (p \ne 2), \\ H_M = \sum_{r=0}^{M-1} (r + 1)^{-1} & (p = 2). \end{cases}
+\end{equation}
+By Lemma 2.2(1)-(2) (since $p > 1$), for every $1 < p \le 2$, every $M \ge 1$, every injective $\iota : \{0, \dots, M - 1\} \to \mathbb{N}$, and every $\sigma \in \{0, 1\}^M$, the Rademacher test vector $x_{\iota, \sigma} = \sum_{r=0}^{M-1} w_{p, r} \varepsilon_r(\sigma) e_{\iota(r)}$ satisfies
+\begin{equation}\tag{4.5}
+\|x_{\iota, \sigma}\|_{\ell_{p,1}} \ge \Lambda_p(M) \ge 1.
+\end{equation}
+We also note the rearrangement moment inequality $\int_0^1 (h^*(t))^q\, dt \le \int_{(0, 1)} \|h(t)\|^q\, dt$ for every $q \ge 1$ and measurable $h : (0, 1) \to \mathbb{K}$ (proved via the identical layer-cake formulas $q \int_0^\infty s^{q-1} d_h(s)\, ds$ on both sides).
+
+\begin{lemma}[Uniform and vanishing Rademacher bounds on a single dyadic slice]
+Let $1 < p \le 2$. Define the explicit constant
+\begin{equation}\tag{4.6}
+K_p = \begin{cases} \sqrt{p / (2 - p)} & (1 < p < 2), \\ 4 & (p = 2). \end{cases}
+\end{equation}
+Let $M \ge 1$, $R > 0$, and $A \in [0, 1]$, and let $h_0, \dots, h_{M-1} : (0, 1) \to \mathbb{K}$ be measurable functions supported on sets $E_0, \dots, E_{M-1}$ with $\mu_I(E_r) \le A$ and satisfying $\|h_r(t)\| \le R$ everywhere. Set $Z_\sigma(t) = \sum_{r=0}^{M-1} w_{p, r} \varepsilon_r(\sigma) h_r(t)$ and $B = \min(1, M A)$.
+
+\begin{enumerate}
+\item (Sub-quadratic bound for $1 < p < 2$.)
+\begin{equation}\tag{4.7}
+\mathbb{E}_\sigma\bigl[\|Z_\sigma\|_{p,1}\bigr] \le \sqrt{\frac{p}{2 - p}}\, B^{1/p - 1/2}\, M^{1/2}\, R\, A^{1/2}.
+\end{equation}
+\item (Quadratic harmonic bound for $p = 2$ and $A \in (0, 1]$.)
+\begin{equation}\tag{4.8}
+\mathbb{E}_\sigma\bigl[\|Z_\sigma\|_{2,1}\bigr] \le R\, A^{1/2} \Bigl(3 + \sqrt{\log(B / A)}\Bigr) H_M^{1/2}.
+\end{equation}
+\item \textup{(Consequences for all $1 < p \le 2$.)} In both regimes:
+\emph{ }(Universal scale bound, uniform in $A \in [0, 1]$ and $M \ge 1$.)* $\mathbb{E}_\sigma[\|Z_\sigma\|_{p,1}] \le K_p\, R\, A^{1/p}\, \Lambda_p(M)$.
+\emph{ }(Fixed-$A$ vanishing bound as $M \to \infty$.)* For each fixed $A \in (0, 1]$, there exists $\vartheta_{p, A}(M) \ge 0$ (independent of $R$ and $h_0, \dots, h_{M-1}$) such that $\lim_{M \to \infty} \vartheta_{p, A}(M) / \Lambda_p(M) = 0$ and $\mathbb{E}_\sigma[\|Z_\sigma\|_{p,1}] \le R\, \vartheta_{p, A}(M)$ for all $M \ge 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+When $A = 0$, each $h_r$ vanishes $\mu_I$-almost everywhere and (4.7) and (3) are trivial; assume $A \in (0, 1]$, so $B = \min(1, M A) \in [A, 1]$. Every $Z_\sigma$ vanishes outside $U = \bigcup_{r=0}^{M-1} E_r$, which satisfies $\mu_I(U) \le \min\bigl(1, \sum_{r=0}^{M-1} \mu_I(E_r)\bigr) \le B$, so $Z_\sigma^*(t) = 0$ for all $t \ge B$.
+
+(1) Let $1 < p < 2$, so $w_{p, r} = 1$ and $2/p - 1 > 0$. Therefore $2(1/p - 1) = (2/p - 1) - 1 > -1$ for \emph{every} $1 < p < 2$, with exact integral
+\[
+\int_0^B t^{2(1/p - 1)}\, dt = \frac{B^{2/p - 1}}{2/p - 1} = \frac{p}{2 - p}\, B^{2(1/p - 1/2)}.
+\]
+Applying the Cauchy--Schwarz inequality on $(0, B)$ together with the rearrangement $L_2$-inequality $\int_0^B Z_\sigma^*(t)^2\, dt \le \int_{(0, 1)} \|Z_\sigma(t)\|^2\, dt$ gives, for each $\sigma$,
+\[
+\|Z_\sigma\|_{p,1} = \int_0^B t^{1/p - 1} Z_\sigma^*(t)\, dt \le \sqrt{\frac{p}{2 - p}}\, B^{1/p - 1/2} \biggl(\int_{(0, 1)} \|Z_\sigma(t)\|^2\, dt\biggr)^{1/2}.
+\]
+Averaging over $\sigma \in \{0, 1\}^M$, applying Jensen's concavity inequality to the square root, interchanging $\mathbb{E}_\sigma$ with the integral, and invoking Lemma 3.2(2) yields
+\[
+\mathbb{E}_\sigma\biggl[\biggl(\int_{(0, 1)} \|Z_\sigma(t)\|^2\, dt\biggr)^{1/2}\biggr] \le \biggl(\sum_{r=0}^{M-1} \int_{(0, 1)} \|h_r(t)\|^2\, dt\biggr)^{1/2} \le M^{1/2}\, R\, A^{1/2},
+\]
+which establishes (4.7).
+
+(2) Let $p = 2$, so $w_{2, r} = (r + 1)^{-1/2}$ and $\sum_{r=0}^{M-1} w_{2, r}^2 = H_M \ge 1$. Split $(0, B) = (0, A) \sqcup [A, B)$:
+
+\begin{itemize}
+\item On $(0, A)$, Holder's inequality with conjugate exponents $(4/3, 4)$ and $\int_0^A t^{-2/3}\, dt = 3 A^{1/3}$ yields
+\[
+\int_0^A t^{-1/2} Z_\sigma^*(t)\, dt \le \bigl(3 A^{1/3}\bigr)^{3/4} \biggl(\int_0^A Z_\sigma^*(t)^4\, dt\biggr)^{1/4} \le 3^{3/4} A^{1/4} \biggl(\int_{(0, 1)} \|Z_\sigma(t)\|^4\, dt\biggr)^{1/4}.
+\]
+Averaging over $\sigma$, applying Jensen's inequality to $u \mapsto u^{1/4}$, and invoking the fourth-moment Khintchine inequality of Lemma 3.2(3) gives
+\[\begin{aligned}
+\mathbb{E}_\sigma\biggl[\int_{(0, 1)} \|Z_\sigma(t)\|^4\, dt\biggr] &\le 3 \int_{(0, 1)} \biggl(\sum_{r=0}^{M-1} \frac{\|h_r(t)\|^2}{r + 1}\biggr)^2 dt \\
+&\le 3 R^2 H_M \sum_{r=0}^{M-1} \frac{1}{r + 1} \int_{(0, 1)} \|h_r(t)\|^2\, dt \le 3 R^4 A H_M^2,
+\end{aligned}\]
+since $\sum_{r=0}^{M-1} (r + 1)^{-1} \|h_r(t)\|^2 \le R^2 H_M$ pointwise. Taking fourth roots yields $3^{3/4} A^{1/4} \cdot 3^{1/4} R A^{1/4} H_M^{1/2} = 3 R A^{1/2} H_M^{1/2}$.
+\item On $[A, B)$, the Cauchy--Schwarz inequality and $\int_A^B t^{-1}\, dt = \log(B / A)$ yield
+\[
+\int_A^B t^{-1/2} Z_\sigma^*(t)\, dt \le \sqrt{\log(B / A)} \biggl(\int_{(0, 1)} \|Z_\sigma(t)\|^2\, dt\biggr)^{1/2},
+\]
+whose Rademacher average is at most $\sqrt{\log(B / A)}\, R A^{1/2} H_M^{1/2}$ by Lemma 3.2(2) and Jensen's inequality, since $\sum_{r=0}^{M-1} (r + 1)^{-1} \int \|h_r\|^2 \le R^2 A H_M$.
+\end{itemize}
+
+Adding the two intervals gives (4.8).
+
+(3) For $1 < p < 2$, using $B \le M A$ in (4.7) gives $B^{1/p - 1/2} M^{1/2} A^{1/2} \le A^{1/p} M^{1/p} = A^{1/p} \Lambda_p(M)$, while using $B \le 1$ gives $\vartheta_{p, A}(M) = K_p A^{1/2} M^{1/2}$ with $\vartheta_{p, A}(M) / M^{1/p} = K_p A^{1/2} M^{1/2 - 1/p} \to 0$ since $1/2 < 1/p$. For $p = 2$, using $B \le M A$ in (4.8) gives $\log(B / A) \le \log M \le H_M$ (as $\log M = \int_1^M x^{-1}\, dx \le \sum_{r=0}^{M-1} (r + 1)^{-1} = H_M$) and $1 \le H_M$, so $(3 + \sqrt{\log(B / A)}) H_M^{1/2} \le (3 H_M^{1/2} + H_M^{1/2}) H_M^{1/2} = 4 H_M = K_2 \Lambda_2(M)$; while using $B \le 1$ gives $\log(B / A) \le \log(1 / A)$, so $\vartheta_{2, A}(M) = A^{1/2} (3 + \sqrt{\log(1 / A)}) H_M^{1/2}$ satisfies $\vartheta_{2, A}(M) / H_M = A^{1/2} (3 + \sqrt{\log(1 / A)}) H_M^{-1/2} \to 0$ as $M \to \infty$ because $H_M \to \infty$.
+\end{proof}
+
+We next establish the unified Bochner $L_1$ nonembedding criterion for the super-quadratic range $2 < p < \infty$, which immediately yields Theorem 1.4 and handles Case A ($2 < p$) of Theorem 1.2 as well.
+
+\begin{proposition}[Super-quadratic Bochner $L_1$ nonembedding along any infinite basis subset]
+Let $2 < p < \infty$, let $(\Omega, \Sigma, \mu)$ be any measure space, and let $S : \ell_{p,1}(\mathbb{K}) \to L_1\bigl(\Omega, \mu; L_{p,1}((0, 1); \mathbb{K})\bigr)$ be a bounded $\mathbb{K}$-linear operator. Then $\lim_{k \to \infty} \|S e_k\|_{L_1(\mu; L_{p,1}(0, 1))} = 0$. In particular, no infinite subsequence $(S e_{\varphi(n)})_{n \ge 0}$ is bounded away from $0$, and $\ell_{p,1}(\mathbb{K})$ does not embed isomorphically into $L_1\bigl(\Omega, \mu; L_{p,1}((0, 1); \mathbb{K})\bigr)$.
+\end{proposition}
+
+\begin{proof}
+Suppose to the contrary that there exist $c > 0$ and a strictly increasing sequence $\varphi : \mathbb{N} \to \mathbb{N}$ such that $\|S e_{\varphi(n)}\|_{L_1} \ge c$ for every $n \in \mathbb{N}$. Apply Lemma 3.3 to $S$ with parameter $c / 2$: there exists $\delta \in (0, 1]$ such that
+\begin{equation}\tag{4.9}
+\int_\Omega \Theta_{p, \delta}\bigl((S e_k)(\omega)\bigr)\, d\mu(\omega) < \frac{c}{2} \qquad \text{for all } k \in \mathbb{N}.
+\end{equation}
+For any $g \in L_{p,1}(0, 1)$, splitting $\|g\|_{p,1} = \Theta_{p, \delta}(g) + \int_\delta^1 t^{1/p - 1} g^*(t)\, dt$ and using $t^{1/p - 1} \le \delta^{1/p - 1}$ on $[\delta, 1)$ gives $\|g\|_{p,1} \le \Theta_{p, \delta}(g) + \delta^{1/p - 1} \|g\|_{L_1(0, 1)}$. Integrating over $\omega \in \Omega$ and combining with (4.9) yields, for every $n \in \mathbb{N}$,
+\begin{equation}\tag{4.10}
+\int_\Omega \bigl\|(S e_{\varphi(n)})(\omega)\bigr\|_{L_1(0, 1)}\, d\mu(\omega) \ge \frac{c}{2}\, \delta^{1 - 1/p} =: c_1 > 0.
+\end{equation}
+Now let $M \ge 1$ be arbitrary, and choose integrable simple-function approximations $s_r : \Omega \to L_{p,1}(0, 1)$ to $S e_{\varphi(r)}$ ($0 \le r < M$) with $\|S e_{\varphi(r)} - [s_r]\|_{L_1} \le \min\bigl(c_1 / 2,\, 1 / M\bigr)$. Since $\|\cdot\|_{L_1(0, 1)} \le \|\cdot\|_{p,1}$ on $(0, 1)$ (Proposition 2.1(3)), (4.10) gives $\int_\Omega \|s_r(\omega)\|_{L_1(0, 1)}\, d\mu(\omega) \ge c_1 / 2$ for every $0 \le r < M$. For each $\sigma \in \{0, 1\}^M$, pointwise inequality $\|\cdot\|_{L_1(0, 1)} \le \|\cdot\|_{p,1}$ gives
+\[
+\biggl\|\sum_{r=0}^{M-1} \varepsilon_r(\sigma) [s_r]\biggr\|_{L_1(\mu; L_{p,1})} = \int_\Omega \biggl\|\sum_{r=0}^{M-1} \varepsilon_r(\sigma) s_r(\omega)\biggr\|_{p,1} d\mu(\omega) \ge \int_\Omega \int_{(0, 1)} \biggl\|\sum_{r=0}^{M-1} \varepsilon_r(\sigma) s_r(\omega)(t)\biggr\|\, dt\, d\mu(\omega).
+\]
+Averaging over $\sigma \in \{0, 1\}^M$, interchanging the finite average with the two integrals, and applying the scalar Khintchine lower bound (3.3) together with two applications of the integral Minkowski inequality of Lemma 3.2(4) (first in $t \in (0, 1)$, then in $\omega \in \Omega$) yields
+\[\begin{aligned}
+\mathbb{E}_\sigma\biggl[\biggl\|\sum_{r=0}^{M-1} \varepsilon_r(\sigma) [s_r]\biggr\|_{L_1(\mu; L_{p,1})}\biggr] &\ge \frac{1}{\sqrt{3}} \int_\Omega \int_{(0, 1)} \biggl(\sum_{r=0}^{M-1} \|s_r(\omega)(t)\|^2\biggr)^{1/2} dt\, d\mu(\omega) \\
+&\ge \frac{1}{\sqrt{3}} \biggl(\sum_{r=0}^{M-1} \Bigl(\frac{c_1}{2}\Bigr)^2\biggr)^{1/2} = \frac{c_1}{2 \sqrt{3}}\, M^{1/2}.
+\end{aligned}\]
+On the other hand, Lemma 2.2(1) and the approximation error $M \cdot (1/M) = 1$ give the upper bound $\mathbb{E}_\sigma\bigl[\bigl\|\sum_r \varepsilon_r(\sigma) [s_r]\bigr\|_{L_1}\bigr] \le \|S\| p M^{1/p} + 1$. Thus $(c_1 / (2 \sqrt{3})) M^{1/2} \le \|S\| p M^{1/p} + 1$ for every $M \ge 1$. Dividing by $M^{1/2}$ and sending $M \to \infty$ contradicts $1/p < 1/2$ (as $p > 2$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1.4]
+Let $2 < p < \infty$, let $(\Omega, \Sigma, \mu)$ be any measure space, and let $Y$ be a nonzero $\mathbb{K}$-Banach space. Suppose $\ell_{p,1}(\mathbb{K}) \widehat{\otimes}_\pi Y \hookrightarrow L_{p,1}((0, 1); \mathbb{K}) \widehat{\otimes}_\pi L_1(\Omega, \mu; \mathbb{K})$. Precomposing with the rank-one embedding $\ell_{p,1}(\mathbb{K}) \hookrightarrow \ell_{p,1}(\mathbb{K}) \widehat{\otimes}_\pi Y$ and postcomposing with the surjective linear isometry $L_{p,1}(0, 1) \widehat{\otimes}_\pi L_1(\mu) \cong L_1\bigl(\mu; L_{p,1}(0, 1)\bigr)$ of Proposition 2.4(2) gives an isomorphic embedding $S : \ell_{p,1}(\mathbb{K}) \to L_1\bigl(\mu; L_{p,1}(0, 1)\bigr)$ with $\|S e_k\|_{L_1} \ge c \|e_k\|_{\ell_{p,1}} = c p > 0$, contradicting Proposition 4.2.
+\end{proof}
+
+\subsection{The core decoupled three-zone theorem and proofs of Theorems 1.1 and 1.2}
+
+We now prove the central infinite-block nonembedding theorem covering the entire range $1 < p < \infty$, with completely arbitrary finite dimensions $\dim_{\mathbb{K}} F_m < \infty$.
+
+\begin{theorem}[Nonembedding into $\ell_1$-sums of finite-dimensional projective tensor slices]
+Let $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$, let $1 < p < \infty$, and let $(F_m)_{m \ge 0}$ be any sequence of finite-dimensional $\mathbb{K}$-Banach spaces (possibly including zero spaces and with no upper bound on $\dim_{\mathbb{K}} F_m$). Then
+\begin{equation}\tag{4.11}
+\ell_{p,1}(\mathbb{K}) \not\hookrightarrow \biggl(\bigoplus_{m=0}^\infty \bigl(L_{p,1}((0, 1); \mathbb{K}) \widehat{\otimes}_\pi F_m\bigr)\biggr)_{\ell_1}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $T : \ell_{p,1}(\mathbb{K}) \to \bigl(\bigoplus_{m=0}^\infty B_m\bigr)_{\ell_1}$, where $B_m = L_{p,1}((0, 1); \mathbb{K}) \widehat{\otimes}_\pi F_m$, is a bounded $\mathbb{K}$-linear operator satisfying $c \|x\|_{\ell_{p,1}} \le \|T x\| = \sum_{m=0}^\infty \|T_m x\|_{B_m}$ for some $c > 0$ and all $x \in \ell_{p,1}(\mathbb{K})$.
+
+Observe first that for any finite-dimensional $\mathbb{K}$-Banach space $F$, picking a basis $(b_i)_{i=0}^{d-1}$ of $F$ with continuous coordinate functionals $(\xi_i)_{i=0}^{d-1} \subset F^*$ decomposes every $z \in L_{p,1}(0, 1) \widehat{\otimes}_\pi F$ as $z = \sum_{i=0}^{d-1} (\mathrm{id} \widehat{\otimes}_\pi \xi_i)(z) \otimes b_i$ (checked on elementary tensors and extended by continuity and density), whence $\|z\|_\pi \le \sum_{i=0}^{d-1} \|b_i\|_F\, \|(\mathrm{id} \widehat{\otimes}_\pi \xi_i)(z)\|_{p,1}$. Consequently, for any fixed head cutoff $N \in \mathbb{N}$, there exist $U \in \mathbb{N}$, positive weights $\beta_0, \dots, \beta_{U-1} > 0$, and bounded $\mathbb{K}$-linear operators $S_0, \dots, S_{U-1} : \ell_{p,1}(\mathbb{K}) \to L_{p,1}((0, 1); \mathbb{K})$ such that
+\begin{equation}\tag{4.12}
+\sum_{m=0}^{N-1} \|T_m x\|_{B_m} \le \sum_{u=0}^{U-1} \beta_u \|S_u x\|_{p,1} \qquad \text{for all } x \in \ell_{p,1}(\mathbb{K}).
+\end{equation}
+(Here the weights $\beta_u$ may depend on $N$ and on the bases of $F_0, \dots, F_{N-1}$; we use (4.12) \emph{only} on the already-fixed initial segment $m < N$, never on $m \ge N$.)
+
+\emph{Case A: $2 < p < \infty$.} Apply Lemma 3.1 to $T$ with tolerance $c p / 2$: there exist $N, K \in \mathbb{N}$ such that $\sum_{m=N}^\infty \|T_m e_k\|_{B_m} < c p / 2$ for all $k \ge K$. Since $\|T e_k\| \ge c \|e_k\|_{\ell_{p,1}} = c p$, (4.12) gives $\sum_{u=0}^{U-1} \beta_u \|S_u e_k\|_{p,1} \ge c p / 2$ for all $k \ge K$. In particular $U \ge 1$, and by the infinite pigeonhole principle there exist $u_0 \in \{0, \dots, U - 1\}$ and a strictly increasing sequence $\varphi : \mathbb{N} \to \mathbb{N}$ such that $\|S_{u_0} e_{\varphi(n)}\|_{p,1} \ge c p / (2 U \beta_{u_0}) > 0$ for all $n \in \mathbb{N}$. Identifying $L_{p,1}(0, 1)$ isometrically with $L_1\bigl(\delta_0; L_{p,1}(0, 1)\bigr)$ contradicts Proposition 4.2.
+
+\emph{Case B: $1 < p \le 2$.} Let $K_p > 0$ be the constant from (4.6) and fix
+\begin{equation}\tag{4.13}
+\varepsilon = \frac{c}{24 K_p + 16} > 0, \qquad \text{so that } (24 K_p + 8)\, \varepsilon < c.
+\end{equation}
+We construct the parameters in the strict non-circular order
+\[
+\varepsilon \longrightarrow (N, U, S_u, \beta_u) \longrightarrow (\varphi, a^{\mathrm{H}}_{u, j}, J_0) \longrightarrow M \longrightarrow N' \longrightarrow (J_1, n_{\mathrm{H}}) \longrightarrow (L_m, J_m, \psi, a^{\mathrm{M}}_{m, l, j}, n_{\mathrm{M}})
+\]
+across seven steps:
+
+\emph{Step 1 (Head cutoff $N$).} By Lemma 3.1, pick $N \in \mathbb{N}$ and $K_0 \in \mathbb{N}$ such that $\sum_{m=N}^\infty \|T_m e_k\|_{B_m} < \varepsilon$ for all $k \ge K_0$. Apply (4.12) to obtain $S_0, \dots, S_{U-1} : \ell_{p,1} \to L_{p,1}(0, 1)$ and $\beta_0, \dots, \beta_{U-1} > 0$, set $W = 1 + \sum_{u=0}^{U-1} \beta_u \ge 1$, and choose measurable representatives $g^{\mathrm{H}}_{u, k}$ of $S_u e_k$.
+
+\emph{Step 2 (Head diagonal compactness and outer dyadic scale $J_0$).} Since $d_j(g^{\mathrm{H}}_{u, k}) \in [0, 1]$ and $\{0, \dots, U - 1\} \times \mathbb{Z}$ is countable, sequential compactness of $[0, 1]$ and Cantor diagonalization yield a strictly increasing $\varphi : \mathbb{N} \to \mathbb{N}$ (with $\varphi(0) \ge K_0$) and limits $a^{\mathrm{H}}_{u, j} \in [0, 1]$ such that $\lim_{n \to \infty} d_j(g^{\mathrm{H}}_{u, \varphi(n)}) = a^{\mathrm{H}}_{u, j}$ for every $u < U$ and $j \in \mathbb{Z}$. Passing to the limit $n \to \infty$ in (4.2) shows that for every finite $F \subseteq \mathbb{Z}$,
+\[
+\sum_{j \in F} 2^j (a^{\mathrm{H}}_{u, j})^{1/p} \le 2 p \|S_u\|,
+\]
+so $\sum_{j \in \mathbb{Z}} 2^j (a^{\mathrm{H}}_{u, j})^{1/p} < \infty$ for each $u < U$. Hence we may choose $J_0 \in \mathbb{N}$ so large that for every $u < U$ and every $J_1 \ge J_0$,
+\begin{equation}\tag{4.14}
+\sum_{j \in [-J_1, J_1) \setminus [-J_0, J_0)} 2^j (a^{\mathrm{H}}_{u, j})^{1/p} < \frac{\varepsilon}{W}.
+\end{equation}
+
+\emph{Step 3 (Block length $M$, chosen before $N'$ and $J_1$).} On the finite index set $\{(u, j) : u < U,\, -J_0 \le j < J_0,\, a^{\mathrm{H}}_{u, j} > 0\}$, set $A_{u, j} = \min(1, 2 a^{\mathrm{H}}_{u, j}) \in (0, 1]$. By Lemma 4.1(3), each function $2^{j+1} \vartheta_{p, A_{u, j}}(M) / \Lambda_p(M)$ tends to $0$ as $M \to \infty$, so their finite sum weighted by $\beta_u$ tends to $0$. Fix $M \ge 1$ such that
+\begin{equation}\tag{4.15}
+\sum_{u=0}^{U-1} \beta_u \sum_{\substack{-J_0 \le j < J_0 \\ a^{\mathrm{H}}_{u, j} > 0}} 2^{j+1} \vartheta_{p, A_{u, j}}(M) \le \varepsilon\, \Lambda_p(M).
+\end{equation}
+
+\emph{Step 4 (Far-tail cutoff $N'$, after $M$ is fixed).} Apply Lemma 3.1 a second time with tolerance $\varepsilon / M > 0$: choose $N' \ge N$ and $K_1 \ge K_0$ such that
+\begin{equation}\tag{4.16}
+\sum_{m = N'}^\infty \|T_m e_k\|_{B_m} < \frac{\varepsilon}{M} \qquad \text{for all } k \ge K_1.
+\end{equation}
+
+\emph{Step 5 (Head equi-integrability truncation $J_1 \ge J_0$, after $M$ is fixed).} By single-operator Lemma 3.3 applied to each $S_u$ ($u < U$), choose $\delta_{\mathrm{H}} \in (0, 1]$ such that $\sup_k \Theta_{p, \delta_{\mathrm{H}}}(S_u e_k) < \varepsilon / (M W)$ for every $u < U$. Since $p M 2^{-J_1} \to 0$ and $M \cdot (p \|S_u\| / (p \cdot 2^{J_1}))^p = M \|S_u\|^p 2^{-p J_1} \to 0$ as $J_1 \to \infty$, pick $J_1 \ge J_0$ large enough that (i) $p M 2^{-J_1} \le \varepsilon / W$ and (ii) for every $u < U$ and $k \in \mathbb{N}$, the superlevel set $V^{\mathrm{H}}_{u, k} = \{\|g^{\mathrm{H}}_{u, k}\| > 2^{J_1}\}$ satisfies $\mu_I(V^{\mathrm{H}}_{u, k}) \le \delta_{\mathrm{H}} / M$ (by Chebyshev--Markov, Proposition 2.1(1)). Then any union $V^{\mathrm{H}}_u = \bigcup_{r=0}^{M-1} V^{\mathrm{H}}_{u, k_r}$ of $M$ such sets has $\mu_I(V^{\mathrm{H}}_u) \le \delta_{\mathrm{H}}$, so $\|\mathbf{1}_{V^{\mathrm{H}}_u} g^{\mathrm{H}}_{u, k_r}\|_{p,1} \le \Theta_{p, \delta_{\mathrm{H}}}(S_u e_{k_r}) < \varepsilon / (M W)$. Next choose $\eta_{\mathrm{H}} \in (0, 1]$ so small that $\eta_{\mathrm{H}}^{1/p} \sum_{j = -J_1}^{J_1 - 1} 2^{j+1} \le \varepsilon / W$, and pick a threshold $n_{\mathrm{H}} \in \mathbb{N}$ (with $\varphi(n_{\mathrm{H}}) \ge K_1$) such that for all $n \ge n_{\mathrm{H}}$, $u < U$, and $-J_1 \le j < J_1$, we have $d_j(g^{\mathrm{H}}_{u, \varphi(n)}) \le 2 a^{\mathrm{H}}_{u, j}$ when $a^{\mathrm{H}}_{u, j} > 0$ and $d_j(g^{\mathrm{H}}_{u, \varphi(n)}) \le \eta_{\mathrm{H}}$ when $a^{\mathrm{H}}_{u, j} = 0$.
+
+\emph{Step 6 (Middle block $N \le m < N'$: dimension-free $(1/3)$-net slicing and joint truncation).} Set $D = \max(1, N' - N)$. For each $m \in [N, N')$:
+
+\begin{itemize}
+\item By Lemma 2.5, fix a finite $(1/3)$-net $\{y_{m, 0}, \dots, y_{m, L_m - 1}\} \subseteq S_{F_m}$ and, for each $k \in \mathbb{N}$, represent $T_m e_k = \sum_{l=0}^{L_m - 1} G_{m, k, l} \otimes y_{m, l}$ with measurable representatives $g_{m, k, l}$ of $G_{m, k, l} \in L_{p,1}(0, 1)$ satisfying
+\begin{equation}\tag{4.17}
+\sum_{l=0}^{L_m - 1} \|G_{m, k, l}\|_{p,1} \le 2 \|T_m e_k\|_{B_m} \qquad (k \in \mathbb{N}).
+\end{equation}
+\item Also fix a basis $(b_{m, i})_{i=0}^{d_m - 1}$ of $F_m$ with dual functionals $(\xi_{m, i})_{i=0}^{d_m - 1}$ and slice operators $\Xi_{m, i} = \mathrm{id} \widehat{\otimes}_\pi \xi_{m, i} : B_m \to L_{p,1}(0, 1)$. Apply single-operator Lemma 3.3 to each of the finitely many operators $\Xi_{m, i} \circ T_m$ ($0 \le i < d_m$) to select $\delta_m \in (0, 1]$ such that
+\begin{equation}\tag{4.18}
+\sum_{i=0}^{d_m - 1} \|b_{m, i}\|_{F_m}\, \Theta_{p, \delta_m}\bigl(\Xi_{m, i}(T_m e_k)\bigr) \le \frac{\varepsilon}{M D} \qquad \text{for all } k \in \mathbb{N}.
+\end{equation}
+\item Choose $J_m \in \mathbb{N}$ so large that (i) $p M L_m 2^{-J_m} \le \varepsilon / D$ and (ii) for every $k \in \mathbb{N}$, the joint large-value set $U_{m, k} = \bigcup_{l=0}^{L_m - 1} \{\|g_{m, k, l}\| > 2^{J_m}\}$ satisfies $\mu_I(U_{m, k}) \le \delta_m / M$ (since $\sum_l \mu_I(\{\|g_{m, k, l}\| > 2^{J_m}\}) \le \sum_l (\|G_{m, k, l}\|_{p,1} / (p \cdot 2^{J_m}))^p \le L_m (2 \|T\| p / (p \cdot 2^{J_m}))^p \to 0$ as $J_m \to \infty$). Notice how the restriction operators $P_E, Q_E : L_{p,1}(0, 1) \to L_{p,1}(0, 1)$ given by $P_E g = \mathbf{1}_E g$ and $Q_E g = \mathbf{1}_{E^c} g$ are contractive projections with $P_E + Q_E = \mathrm{id}$, so for any measurable set $E \subseteq (0, 1)$ of measure $\mu_I(E) \le \delta_m$, the induced tensor decomposition $\mathrm{id}_{B_m} = (P_E \widehat{\otimes}_\pi \mathrm{id}_{F_m}) + (Q_E \widehat{\otimes}_\pi \mathrm{id}_{F_m})$ controls the \emph{bad} part $(P_E \widehat{\otimes}_\pi \mathrm{id}_{F_m})(T_m e_k)$ in norm by $\sum_i \|b_{m, i}\| \|\mathbf{1}_E \Xi_{m, i}(T_m e_k)\|_{p,1} \le \varepsilon / (M D)$ via (4.18) (where $d_m$ is harmlessly absorbed by choosing $\delta_m$ small after $m \in [N, N')$ and $M$ are fixed), while on the \emph{good} complement $(Q_E \widehat{\otimes}_\pi \mathrm{id}_{F_m})(T_m e_k) = \sum_{l=0}^{L_m - 1} (\mathbf{1}_{E^c} G_{m, k, l}) \otimes y_{m, l}$ all functions $\mathbf{1}_{E^c} g_{m, k, l}$ are bounded by $2^{J_m}$ once $E \supseteq U_{m, k}$ and keep the completely dimension-free norm sum (4.17).
+\end{itemize}
+
+Now extract a further subsequence $\psi = \varphi \circ \tau$ ($\tau : \mathbb{N} \to \mathbb{N}$ strictly increasing) along which $d_j(g_{m, \psi(n), l}) \to a^{\mathrm{M}}_{m, l, j} \in [0, 1]$ for all $m \in [N, N')$, $0 \le l < L_m$, and $-J_m \le j < J_m$. Summing (4.2) over $l$ and $m \in [N, N')$, invoking (4.17) and $\sum_{m=N}^\infty \|T_m e_{\psi(n)}\|_{B_m} < \varepsilon$ (since $\psi(n) \ge \varphi(0) \ge K_0$), and passing to $n \to \infty$ yields the crucial dimension-free total bound
+\begin{equation}\tag{4.19}
+\sum_{m=N}^{N'-1} \sum_{l=0}^{L_m - 1} \sum_{j = -J_m}^{J_m - 1} 2^j (a^{\mathrm{M}}_{m, l, j})^{1/p} \le 4 \varepsilon.
+\end{equation}
+(For the factor $4$: each slice obeys (4.2) with factor $2$, and (4.17) contributes factor $2$.) Choose $\eta_m \in (0, 1]$ with $L_m \eta_m^{1/p} \sum_{j = -J_m}^{J_m - 1} 2^{j+1} \le \varepsilon / D$, and choose $n_{\mathrm{M}} \ge n_{\mathrm{H}}$ so that for every $n \ge n_{\mathrm{M}}$, $m \in [N, N')$, $l < L_m$, and $-J_m \le j < J_m$, we have $d_j(g_{m, \psi(n), l}) \le 2 a^{\mathrm{M}}_{m, l, j}$ when $a^{\mathrm{M}}_{m, l, j} > 0$ and $d_j(g_{m, \psi(n), l}) \le \eta_m$ when $a^{\mathrm{M}}_{m, l, j} = 0$.
+
+\emph{Step 7 (Three-zone Rademacher balance and contradiction).} Set $k_r = \psi(n_{\mathrm{M}} + r)$ for $0 \le r < M$ (strictly increasing, with each $k_r = \varphi(\tau(n_{\mathrm{M}} + r))$ having $\tau(n_{\mathrm{M}} + r) \ge n_{\mathrm{M}} \ge n_{\mathrm{H}}$ and $k_r \ge K_1$) and form $x_\sigma = \sum_{r=0}^{M-1} w_{p, r} \varepsilon_r(\sigma) e_{k_r}$. Since $0 < w_{p, r} \le 1$ and $\|x_\sigma\|_{\ell_{p,1}} \ge \Lambda_p(M) \ge 1$ by (4.5), we bound the three zones of $\mathbb{E}_\sigma[\|T x_\sigma\|]$:
+
+\begin{itemize}
+\item \emph{Zone 3 (far tail $m \ge N'$).} By the triangle inequality, $|w_{p, r} \varepsilon_r(\sigma)| \le 1$, and (4.16),
+\[
+\mathbb{E}_\sigma\biggl[\sum_{m = N'}^\infty \|T_m x_\sigma\|_{B_m}\biggr] \le \sum_{r=0}^{M-1} \sum_{m = N'}^\infty \|T_m e_{k_r}\|_{B_m} \le M \cdot \frac{\varepsilon}{M} = \varepsilon \le \varepsilon\, \Lambda_p(M).
+\]
+\item \emph{Zone 1 (head $0 \le m < N$).} For each $u < U$, put $V^{\mathrm{H}}_u = \bigcup_{r=0}^{M-1} V^{\mathrm{H}}_{u, k_r}$ ($\mu_I(V^{\mathrm{H}}_u) \le \delta_{\mathrm{H}}$). On $V^{\mathrm{H}}_u$, the sum has $\|\cdot\|_{p,1}$-norm at most $\sum_{r=0}^{M-1} \|\mathbf{1}_{V^{\mathrm{H}}_u} g^{\mathrm{H}}_{u, k_r}\|_{p,1} \le \varepsilon / W$. On $(V^{\mathrm{H}}_u)^c$, each $\widetilde{g}_{u, r} = \mathbf{1}_{(V^{\mathrm{H}}_u)^c} g^{\mathrm{H}}_{u, k_r}$ satisfies $\|\widetilde{g}_{u, r}\| \le 2^{J_1}$, so (4.3) splits $\sum_r w_{p, r} \varepsilon_r \widetilde{g}_{u, r}$ into a small tail bounded in $\|\cdot\|_{p,1}$ by $p M 2^{-J_1} \le \varepsilon / W$ and dyadic slices $j \in [-J_1, J_1)$ with $B = 2^{j+1}$ and support measure at most $A_{u, j} = \min(1, 2 a^{\mathrm{H}}_{u, j})$ (if $a^{\mathrm{H}}_{u, j} > 0$) or $\eta_{\mathrm{H}}$ (if $a^{\mathrm{H}}_{u, j} = 0$). Applying Lemma 4.1(3)---the vanishing bound (4.15) on $[-J_0, J_0)$ with $a^{\mathrm{H}}_{u, j} > 0$, the universal bound plus (4.14) on $[-J_1, J_1) \setminus [-J_0, J_0)$ with $a^{\mathrm{H}}_{u, j} > 0$ (using $2^{j+1} (2 a^{\mathrm{H}}_{u, j})^{1/p} \le 4 \cdot 2^j (a^{\mathrm{H}}_{u, j})^{1/p}$), and the universal bound plus the choice of $\eta_{\mathrm{H}}$ on $a^{\mathrm{H}}_{u, j} = 0$---and summing over $u < U$ with weights $\beta_u$ (using $\sum_u \beta_u < W$) yields
+\[
+\mathbb{E}_\sigma\biggl[\sum_{m=0}^{N-1} \|T_m x_\sigma\|_{B_m}\biggr] \le (8 K_p + 4)\, \varepsilon\, \Lambda_p(M).
+\]
+\item \emph{Zone 2 (middle block $N \le m < N'$).} For each $m \in [N, N')$, let $U_m = \bigcup_{r=0}^{M-1} U_{m, k_r}$, so $\mu_I(U_m) \le \delta_m$. Split $T_m(x_\sigma) = (P_{U_m} \widehat{\otimes}_\pi \mathrm{id}_{F_m})(T_m x_\sigma) + (Q_{U_m} \widehat{\otimes}_\pi \mathrm{id}_{F_m})(T_m x_\sigma)$. By (4.18), the first term has norm at most $M \cdot \varepsilon / (M D) = \varepsilon / D$. By Lemma 2.5, the second term equals $\sum_{l=0}^{L_m - 1} \bigl(\sum_{r=0}^{M-1} w_{p, r} \varepsilon_r(\sigma) \mathbf{1}_{U_m^c} G_{m, k_r, l}\bigr) \otimes y_{m, l}$, whose projective norm is at most $\sum_{l=0}^{L_m - 1} \bigl\|\sum_r w_{p, r} \varepsilon_r(\sigma) \mathbf{1}_{U_m^c} g_{m, k_r, l}\bigr\|_{p,1}$. Since $\|\mathbf{1}_{U_m^c} g_{m, k_r, l}\| \le 2^{J_m}$ everywhere, applying (4.3) and the \emph{universal} bound of Lemma 4.1(3) to each $j \in [-J_m, J_m)$ yields
+\[
+\mathbb{E}_\sigma\bigl[\|T_m x_\sigma\|_{B_m}\bigr] \le \frac{2 \varepsilon}{D} + K_p \frac{\varepsilon}{D}\, \Lambda_p(M) + 4 K_p \Lambda_p(M) \sum_{l=0}^{L_m - 1} \sum_{j = -J_m}^{J_m - 1} 2^j (a^{\mathrm{M}}_{m, l, j})^{1/p}.
+\]
+Summing over $m \in [N, N')$ (at most $D$ terms) and substituting the dimension-free bound (4.19) gives
+\[
+\mathbb{E}_\sigma\biggl[\sum_{m=N}^{N'-1} \|T_m x_\sigma\|_{B_m}\biggr] \le (16 K_p + 3)\, \varepsilon\, \Lambda_p(M).
+\]
+\end{itemize}
+
+Adding all three zones gives
+\[
+c\, \Lambda_p(M) \le \mathbb{E}_\sigma\bigl[c \|x_\sigma\|_{\ell_{p,1}}\bigr] \le \mathbb{E}_\sigma\bigl[\|T x_\sigma\|\bigr] \le (24 K_p + 8)\, \varepsilon\, \Lambda_p(M) < c\, \Lambda_p(M)
+\]
+by (4.13) and $\Lambda_p(M) \ge 1$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorems 1.1 and 1.2]
+For Theorem 1.2(1), let $1 < p < \infty$, $X \in \mathcal{C}_{\mathbb{K}}^{\mathrm{comp}}$, and $Y \ne \{0\}$. Any isomorphic embedding $\ell_{p,1}(\mathbb{K}) \widehat{\otimes}_\pi Y \hookrightarrow L_{p,1}((0, 1); \mathbb{K}) \widehat{\otimes}_\pi X$ composes with the rank-one embedding $\ell_{p,1}(\mathbb{K}) \hookrightarrow \ell_{p,1}(\mathbb{K}) \widehat{\otimes}_\pi Y$ and the stabilization-class flattening $L_{p,1}(0, 1) \widehat{\otimes}_\pi X \hookrightarrow \bigl(\bigoplus_{m=0}^\infty (L_{p,1}(0, 1) \widehat{\otimes}_\pi F_m)\bigr)_{\ell_1}$ of Lemma 2.6 to yield $\ell_{p,1}(\mathbb{K}) \hookrightarrow \bigl(\bigoplus_m (L_{p,1}(0, 1) \widehat{\otimes}_\pi F_m)\bigr)_{\ell_1}$, contradicting Theorem 4.3.
+
+Theorem 1.1 follows immediately because every $X$ admitting an $\ell_1$-FDD is topologically isomorphic to $\bigl(\bigoplus_{n=0}^\infty F_n\bigr)_{\ell_1}$ with $0 < \dim_{\mathbb{K}} F_n < \infty$, hence belongs to $\mathcal{C}_{\mathbb{K}}^{\mathrm{comp}}$. Theorem 1.2(2) follows by taking $X = Y = \mathbb{K}$ (noting $E \widehat{\otimes}_\pi \mathbb{K} \cong E$). For Theorem 1.2(3), let $F_n = \ell_{p,1}^{n+1}(\mathbb{K})$ (that is, $L_{p,1}(\mathrm{Fin}(n + 1), \mathrm{count}; \mathbb{K})$, which has dimension $n + 1 < \infty$); setting $X = \bigl(\bigoplus_{n=0}^\infty F_n\bigr)_{\ell_1} \in \mathcal{C}_{\mathbb{K}}^{\mathrm{comp}}$, $X$ embeds complementably into $L_{p,1}(0, 1) \widehat{\otimes}_\pi X$ via the rank-one embedding $x \mapsto \mathbf{1}_{(0, 1)} \otimes x$, so $\ell_{p,1}(\mathbb{K}) \hookrightarrow X$ would contradict Theorem 1.1.
+
+Finally, for Theorem 1.2(4) (valid for all $1 \le p < \infty$), set the geometric ratio $R = 4^{\lceil p \rceil} \ge 4$ so that $R^{1/p} = 4^{\lceil p \rceil / p} \ge 4$, define pairwise disjoint blocks $B_j = \bigl[\sum_{i=0}^{j-1} R^i, \sum_{i=0}^j R^i\bigr) \subseteq \mathbb{N}$ of cardinality $|B_j| = R^j$, and form the flat block vectors $u_j = R^{-j/p} \sum_{k \in B_j} e_k \in \ell_{p,1}(\mathbb{K})$. By Lemma 2.2(1), $\|u_j\|_{\ell_{p,1}} = p$, so $J : \ell_1(\mathbb{K}) \to \ell_{p,1}(\mathbb{K})$ defined by $J(c) = \sum_{j=0}^\infty c_j u_j$ is bounded with $\|J\| \le p$. For the lower bound, note that for every nonempty finite set $F \subseteq \mathbb{N}$ with maximum $m$, setting $q = R^{1/p} \ge 4$ gives $\sum_{j \in F} q^j \le \sum_{i=0}^m q^i = (q^{m+1} - 1) / (q - 1) \le \frac{4}{3} q^m = \frac{4}{3} (R^m)^{1/p} \le \frac{4}{3} \bigl(\sum_{j \in F} R^j\bigr)^{1/p}$, hence $\bigl(\sum_{j \in F} R^j\bigr)^{1/p} \ge \frac{3}{4} \sum_{j \in F} R^{j/p}$. For every $K \ge 1$ and $s > 0$, writing $I_K(s) = \{j < K : |c_j| R^{-j/p} > s\}$, the distribution function of the partial sum $J_K(c) = \sum_{j=0}^{K-1} c_j u_j$ equals $\sum_{j \in I_K(s)} R^j$, so Proposition 2.1(1) and Tonelli's theorem give
+\[
+\|J_K(c)\|_{\ell_{p,1}} = p \int_0^\infty \biggl(\sum_{j \in I_K(s)} R^j\biggr)^{1/p} ds \ge \frac{3 p}{4} \sum_{j=0}^{K-1} R^{j/p} \int_0^{|c_j| R^{-j/p}} ds = \frac{3 p}{4} \sum_{j=0}^{K-1} |c_j|.
+\]
+Passing to the limit $K \to \infty$ yields $\|J(c)\|_{\ell_{p,1}} \ge \frac{3 p}{4} \|c\|_{\ell_1}$ for all $c \in \ell_1(\mathbb{K})$, an isomorphic embedding $\ell_1(\mathbb{K}) \hookrightarrow \ell_{p,1}(\mathbb{K})$ (see also Lindenstrauss and Tzafriri \cite[Proposition 4.e.3]{LindenstraussTzafriri1977}).
+\end{proof}
+
+\section{The Sub-Quadratic Scalar \texorpdfstring{$L_1(\Omega, \mu)$}{L1(Omega, mu)} Dichotomy and the \texorpdfstring{$p = 1$}{p = 1} Endpoint}
+
+\subsection{Explicit dyadic Bernoulli--Rademacher embedding \texorpdfstring{$\ell_{p,1}(\mathbb{K}) \hookrightarrow L_1((0, 1); \mathbb{K})$}{lp,1(K) into L1((0, 1); mathbbK)} for \texorpdfstring{$1 < p < 2$}{1 < p < 2}}
+
+While it is classical that $\ell_{p,1}$ embeds isomorphically into $L_1(0, 1)$ for $1 < p < 2$ via symmetric $p$-stable random variables and real interpolation (see Lindenstrauss and Tzafriri \cite[Theorem 2.f.5]{LindenstraussTzafriri1979} and Carothers and Dilworth \cite{CarothersDilworth1988}), working with heavy-tailed $p$-stable laws requires Fourier inversion and joint characteristic-function machinery. We instead give a completely self-contained, explicit, Fourier-free construction using only binary digits on $(0, 1)$: a dyadically weighted mixture of independent Bernoulli$(2^{-j})$-thinned Rademacher signs, which reproduces the exact $\ell_{p,1}$ integral norm up to explicit constants depending only on $p$.
+
+To convert any construction on a standard Borel probability space directly into $L_1((0, 1); \mathbb{K})$ (and simultaneously handle arbitrary standard Borel $L_1$-spaces in Section 5.2), we first note a universal quantile linear isometry: for every standard Borel probability space $(\Omega', \Sigma', \rho)$, choosing a Borel embedding $\iota : \Omega' \to \mathbb{R}$ (with measurable range) pushes $\rho$ to a Borel probability measure $\nu = \iota_* \rho$ on $\mathbb{R}$; its left-continuous quantile map $Q : (0, 1) \to \mathbb{R}$, $Q(t) = \inf\{x \in \mathbb{R} : t \le \nu((-\infty, x])\}$, is nondecreasing (hence Borel measurable) and satisfies $\{t \in (0, 1) : Q(t) \le x\} = \{t \in (0, 1) : t \le \nu((-\infty, x])\}$ for all $x \in \mathbb{R}$, whence $Q_* \mu_I = \nu$ by $\pi$-$\lambda$ uniqueness on $(-\infty, x]$. Therefore the composition $[f] \mapsto [\widetilde{f} \circ Q]$ (where $\widetilde{f} : \mathbb{R} \to \mathbb{K}$ extends $f$ along $\iota$) defines a (not necessarily surjective, when $\rho$ has atoms) $\mathbb{K}$-linear isometry $L_1(\Omega', \rho; \mathbb{K}) \to L_1((0, 1); \mathbb{K})$.
+
+For $n \in \mathbb{N}$ and $\omega \in (0, 1)$, let $b_n(\omega) \in \{0, 1\}$ be the $(n + 1)$-st binary digit of $\omega$, defined by checking whether $\lfloor 2^{n+1} \omega \rfloor \equiv 1 \pmod{2}$. By partitioning $(0, 1)$ into the $2^N$ dyadic intervals $(m 2^{-N}, (m + 1) 2^{-N})$ (omitting the finite null set of endpoints), every finite cylinder event $\{b_n = \sigma_n\ \forall n \in S\}$ has measure $2^{-|S|}$, so $(b_n)_{n \ge 0}$ are independent fair Bernoulli$(1/2)$ random bits under $\mu_I$. Taking two independent coordinates $(u, v) \in (0, 1)^2$ under $\nu_2 = \mu_I \otimes \mu_I$ and pairing $\mathbb{N} \times \mathbb{N} \hookrightarrow \mathbb{N}$ yields, for each scale $j \in \mathbb{N}$ and coordinate $k \in \mathbb{N}$:
+
+\begin{itemize}
+\item Bernoulli$(2^{-j})$ selectors $\xi_{j, k}(u) = \prod_{i=0}^{j-1} \mathbf{1}_{\{b_{\alpha(k, i)}(u) = 1\}} \in \{0, 1\}$ (with $\xi_{0, k} \equiv 1$), satisfying $\mu_I(\{\xi_{j, k} = 1\}) = 2^{-j}$ and complete independence across $k \in \mathbb{N}$ at every fixed scale $j$; and
+\item independent Rademacher signs $r_k(v) = (-1)^{b_k(v)} \in \{\pm 1\} \subseteq \mathbb{K}$ on the second coordinate $v$, independent of all $(\xi_{j, k}(u))_{k \ge 0}$.
+\end{itemize}
+
+\begin{theorem}[Explicit isomorphic embedding $\ell_{p,1}(\mathbb{K}) \hookrightarrow L_1((0, 1); \mathbb{K})$ for $1 < p < 2$]
+Let $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$ and $1 < p < 2$, and equip $\Omega' = \mathbb{N} \times (0, 1) \times (0, 1)$ with the standard Borel probability measure $\rho = \gamma \otimes \mu_I \otimes \mu_I$, where $\gamma(\{j\}) = 2^{-(j+1)}$. For any finite set $F \subseteq \mathbb{N}$ and any sequence $x = (x_k)_{k \ge 0}$ in $\mathbb{K}$, define the multi-scale Bernoulli--Rademacher kernel
+\begin{equation}\tag{5.1}
+\mathcal{K}_j(F, x)(u, v) = 2^{j/p} \sum_{k \in F} x_k\, \xi_{j, k}(u)\, r_k(v), \qquad (\Phi_F x)(j, u, v) = 2^{j+1}\, \mathcal{K}_j(F, x)(u, v).
+\end{equation}
+Then with $\alpha_1 = 1/p - 1/2 > 0$ and $\alpha_2 = 1 - 1/p > 0$, the explicit constants
+\[
+C_{\mathrm{flat}} = \frac{2^{\alpha_1}}{2^{\alpha_1} - 1} + \frac{1}{1 - 2^{-\alpha_2}}, \qquad C_p = \frac{C_{\mathrm{flat}}}{p}, \qquad c_p = \frac{1}{4 \sqrt{3}\, p} > 0
+\]
+satisfy, for every finite set $F \subseteq \mathbb{N}$ and every $(x_k)_{k \ge 0}$ in $\mathbb{K}$,
+\begin{equation}\tag{5.2}
+c_p \biggl\|\sum_{k \in F} x_k e_k\biggr\|_{\ell_{p,1}} \le \|\Phi_F x\|_{L_1(\rho)} = \sum_{j=0}^\infty \int_{(0, 1)^2} \bigl\|\mathcal{K}_j(F, x)(u, v)\bigr\|\, du\, dv \le C_p \biggl\|\sum_{k \in F} x_k e_k\biggr\|_{\ell_{p,1}}.
+\end{equation}
+Extending $x \mapsto \lim_{K \to \infty} \Phi_{\{0, \dots, K-1\}} x$ to all of $\ell_{p,1}(\mathbb{K})$ and composing with the quantile linear isometry $L_1(\Omega', \rho; \mathbb{K}) \to L_1((0, 1); \mathbb{K})$ yields an isomorphic embedding $\ell_{p,1}(\mathbb{K}) \hookrightarrow L_1((0, 1); \mathbb{K})$.
+\end{theorem}
+
+\begin{proof}
+By Tonelli's theorem on $\rho = \gamma \otimes \nu_2$, $\|\Phi_F x\|_{L_1(\rho)} = \sum_{j=0}^\infty \int_{(0, 1)^2} \|\mathcal{K}_j(F, x)(u, v)\|\, du\, dv$, because the weight $2^{j+1}$ cancels $\gamma(\{j\}) = 2^{-(j+1)}$. For fixed $u \in (0, 1)$, integrating over the independent fair bits $(r_k(v))_{k \in F}$ and applying Lemma 3.2(4) (inequality (3.3)) yields two-sided equivalence with the thinned square function up to $\sqrt{3}$:
+\begin{equation}\tag{5.3}
+\frac{1}{\sqrt{3}}\, \mathcal{S}_p(F, x) \le \|\Phi_F x\|_{L_1(\rho)} \le \mathcal{S}_p(F, x), \qquad \mathcal{S}_p(F, x) := \sum_{j=0}^\infty 2^{j/p} \int_{(0, 1)} \biggl(\sum_{k \in F} |x_k|^2\, \xi_{j, k}(u)\biggr)^{1/2} du.
+\end{equation}
+
+\emph{Flat-vector upper bound (using both $p < 2$ and $p > 1$).} Consider first a flat vector $x_k = \sigma_k$ with $|\sigma_k| = 1$ on a nonempty finite set $A \subseteq \mathbb{N}$ of cardinality $m = |A| \ge 1$. At each scale $j \ge 0$, we have two competing bounds on $I_j = 2^{j/p} \int_{(0, 1)} \bigl(\sum_{k \in A} \xi_{j, k}(u)\bigr)^{1/2} du$:
+
+\begin{itemize}
+\item For small $j$ (square-root regime), Cauchy--Schwarz gives $I_j \le 2^{j/p} \bigl(\sum_{k \in A} 2^{-j}\bigr)^{1/2} = m^{1/2}\, 2^{\alpha_1 j}$, where $\alpha_1 = 1/p - 1/2 > 0$ because $p < 2$.
+\item For large $j$ (rare-event regime), subadditivity $(a + b)^{1/2} \le a^{1/2} + b^{1/2}$ gives $I_j \le 2^{j/p} \sum_{k \in A} 2^{-j} = m\, 2^{-\alpha_2 j}$, where $\alpha_2 = 1 - 1/p > 0$ because $p > 1$.
+\end{itemize}
+
+Splitting the series $\sum_{j=0}^\infty I_j$ at the crossover scale $j_0 = \lfloor \log_2 m \rfloor + 1$ (so $2^{j_0 - 1} \le m < 2^{j_0}$) yields two convergent geometric series matching at $m^{1/p}$:
+\[
+\sum_{j=0}^{j_0 - 1} m^{1/2}\, 2^{\alpha_1 j} \le m^{1/2}\, \frac{2^{\alpha_1 j_0}}{2^{\alpha_1} - 1} \le \frac{2^{\alpha_1}}{2^{\alpha_1} - 1}\, m^{1/p}, \qquad \sum_{j=j_0}^\infty m\, 2^{-\alpha_2 j} = \frac{m\, 2^{-\alpha_2 j_0}}{1 - 2^{-\alpha_2}} \le \frac{1}{1 - 2^{-\alpha_2}}\, m^{1/p},
+\]
+because $2^{j_0} \le 2 m$ implies $m^{1/2} 2^{\alpha_1 j_0} \le 2^{\alpha_1} m^{1/2 + \alpha_1} = 2^{\alpha_1} m^{1/p}$, and $m < 2^{j_0}$ implies $m\, 2^{-\alpha_2 j_0} \le m^{1 - \alpha_2} = m^{1/p}$. Hence $\|\Phi_A \sigma\|_{L_1(\rho)} \le C_{\mathrm{flat}}\, |A|^{1/p}$.
+
+\emph{General upper bound by atomic summation by parts.} For arbitrary $F$ and $x$, reorder $F = \{k_0, \dots, k_{n-1}\}$ so that $a_0 \ge a_1 \ge \dots \ge a_{n-1} \ge 0$, where $a_r = |x_{k_r}|$, and set $a_n = 0$ and $\sigma_k = x_k / |x_k|$ (or $1$ if $x_k = 0$). Writing the prefix sets $P_r = \{k_0, \dots, k_r\}$ ($|P_r| = r + 1$), telescoping gives $x_k = \sum_{r=0}^{n-1} (a_r - a_{r+1}) \sigma_k \mathbf{1}_{P_r}(k)$ for every $k \in F$, while the layer-cake identity (2.2) splits over the intervals $(a_{r+1}, a_r)$ to give the exact formula $\bigl\|\sum_{k \in F} x_k e_k\bigr\|_{\ell_{p,1}} = p \sum_{r=0}^{n-1} (a_r - a_{r+1}) (r + 1)^{1/p}$. Applying the triangle inequality and the flat-vector bound to each prefix $P_r$ yields
+\[
+\|\Phi_F x\|_{L_1(\rho)} \le \sum_{r=0}^{n-1} (a_r - a_{r+1})\, \|\Phi_{P_r} \sigma\|_{L_1(\rho)} \le C_{\mathrm{flat}} \sum_{r=0}^{n-1} (a_r - a_{r+1})\, (r + 1)^{1/p} = \frac{C_{\mathrm{flat}}}{p} \biggl\|\sum_{k \in F} x_k e_k\biggr\|_{\ell_{p,1}}.
+\]
+
+\emph{Lower bound in (5.2).} For each $j \ge 0$ with $2^j \le n$, set $A_j = \{k_0, \dots, k_{2^j - 1}\}$ ($|A_j| = 2^j$) and consider the union event $E_j = \bigcup_{k \in A_j} \{\xi_{j, k} = 1\}$ and the count $S_j(u) = \sum_{k \in A_j} \xi_{j, k}(u)$. Then $\mathbb{E}[S_j] = 2^j \cdot 2^{-j} = 1$ and, by pairwise independence of $(\xi_{j, k})_{k \in A_j}$, $\mathbb{E}[S_j^2] = \sum_{k \in A_j} 2^{-j} + \sum_{k \ne k'} 2^{-2 j} = 1 + 2^j (2^j - 1) 2^{-2 j} \le 2$. Since $S_j = S_j \mathbf{1}_{E_j}$, Cauchy--Schwarz (Paley-Zygmund) gives
+\begin{equation}\tag{5.4}
+1 = \bigl(\mathbb{E}[S_j \mathbf{1}_{E_j}]\bigr)^2 \le \mathbb{E}[S_j^2]\, \mu_I(E_j) \le 2\, \mu_I(E_j), \qquad \text{so} \qquad \mu_I(E_j) \ge \frac{1}{2}.
+\end{equation}
+On $E_j$, at least one $k_r \in A_j$ satisfies $\xi_{j, k_r}(u) = 1$, hence $\bigl(\sum_{k \in F} |x_k|^2 \xi_{j, k}(u)\bigr)^{1/2} \ge a_r \ge a_{2^j - 1}$. Integrating over $u$ and applying (5.3) gives $\|\Phi_F x\|_{L_1(\rho)} \ge \frac{1}{2 \sqrt{3}} \sum_{j : 2^j \le n} 2^{j/p} a_{2^j - 1}$. Grouping the index range $\{0, \dots, n - 1\}$ into dyadic shells $\{r < n : 2^j - 1 \le r < 2^{j+1} - 1\}$ (for $j \ge 0$ with $2^j \le n$), monotonicity of $a_r$ and concavity $((r + 1)^{1/p} - r^{1/p} \ge 0)$ give
+\[
+\sum_{r=0}^{n-1} \bigl((r + 1)^{1/p} - r^{1/p}\bigr) a_r \le \sum_{j : 2^j \le n} a_{2^j - 1} \bigl((2^{j+1} - 1)^{1/p} - (2^j - 1)^{1/p}\bigr) \le 2 \sum_{j : 2^j \le n} 2^{j/p} a_{2^j - 1},
+\]
+since $(2^{j+1} - 1)^{1/p} \le 2^{(j+1)/p} = 2^{1/p} \cdot 2^{j/p} \le 2 \cdot 2^{j/p}$ for $p > 1$. Multiplying by $p$ yields $\bigl\|\sum_{k \in F} x_k e_k\bigr\|_{\ell_{p,1}} = p \sum_{r=0}^{n-1} ((r + 1)^{1/p} - r^{1/p}) a_r \le 4 \sqrt{3}\, p\, \|\Phi_F x\|_{L_1(\rho)}$, establishing (5.2) with $c_p = (4 \sqrt{3}\, p)^{-1}$.
+
+Finally, for every $x \in \ell_{p,1}(\mathbb{K})$, the coordinate truncations $x^{(K)} = \sum_{k=0}^{K-1} x_k e_k$ satisfy $\|x - x^{(K)}\|_{\ell_{p,1}} \to 0$ as $K \to \infty$: for each $s > 0$, the level set $\{k \in \mathbb{N} : |x_k| > s\}$ is finite by Chebyshev's bound $p\, d_x(s)^{1/p} s \le \|x\|_{\ell_{p,1}} < \infty$, so $d_{x - x^{(K)}}(s)^{1/p} \to 0$ pointwise while being dominated by the integrable function $d_x(s)^{1/p}$, and dominated convergence applies in (2.2). By linearity and the upper bound in (5.2), $(\Phi_{\{0, \dots, K-1\}} x)_{K \ge 0}$ is Cauchy in $L_1(\Omega', \rho; \mathbb{K})$; its limit defines a bounded $\mathbb{K}$-linear operator $\Phi : \ell_{p,1}(\mathbb{K}) \to L_1(\Omega', \rho; \mathbb{K})$ obeying $c_p \|x\|_{\ell_{p,1}} \le \|\Phi x\|_{L_1(\rho)} \le C_p \|x\|_{\ell_{p,1}}$, and composing with the quantile linear isometry $L_1(\Omega', \rho; \mathbb{K}) \to L_1((0, 1); \mathbb{K})$ concludes.
+\end{proof}
+
+\subsection{Proof of Theorem 1.3(2) (the atomic/nonatomic scalar \texorpdfstring{$L_1(\mu)$}{L1(mu)} dichotomy)}
+
+\begin{proof}[Proof of Theorem 1.3(2)]
+Let $1 < p < 2$ and let $(\Omega, \Sigma, \mu)$ be a standard Borel probability space. In any standard Borel space, a Borel embedding $\iota : \Omega \to \mathbb{R}$ shows that every singleton $\{\omega\} = \iota^{-1}(\{\iota(\omega)\})$ is measurable. Since $\mu(\Omega) = 1 < \infty$, the set of atoms $A = \{\omega \in \Omega : \mu(\{\omega\}) > 0\} = \bigcup_{n=0}^\infty \{\omega : \mu(\{\omega\}) \ge (n + 1)^{-1}\}$ is countable (the $n$-th level contains at most $n + 1$ points), so both $A$ and the diffuse locus $S = \Omega \setminus A = \{\omega \in \Omega : \mu(\{\omega\}) = 0\}$ are measurable.
+
+\emph{($\Rightarrow$) Purely atomic measures preserve the nonembedding.} Suppose $\mu$ does not have a positive nonatomic part, i.e., $\mu(S) = 0$. Then $\mu$ is concentrated on the countable set $A$. Choose an injection $\alpha : A \hookrightarrow \mathbb{N}$ and define bounded linear operators $J : L_1(\Omega, \mu; \mathbb{K}) \to \ell_1(\mathbb{K})$ and $R : \ell_1(\mathbb{K}) \to L_1(\Omega, \mu; \mathbb{K})$ by
+\[
+(J f)_n = \begin{cases} \mu(\{a\})\, f(a) & \text{if } n = \alpha(a) \text{ for } a \in A, \\ 0 & \text{otherwise}, \end{cases} \qquad (R w)(\omega) = \begin{cases} \mu(\{\omega\})^{-1}\, w_{\alpha(\omega)} & \text{if } \omega \in A, \\ 0 & \text{if } \omega \notin A. \end{cases}
+\]
+Since $\mu(\Omega \setminus A) = 0$, both $J$ and $R$ are contractive and satisfy $R(J f) = f$ $\mu$-almost everywhere, so $L_1(\Omega, \mu; \mathbb{K})$ embeds $1$-complementably into $\ell_1(\mathbb{K})$ and therefore lies in $\mathcal{C}_{\mathbb{K}}^{\mathrm{comp}}$. Moreover $L_1(\Omega, \mu; \mathbb{K})$ is nonzero because $\mu(\Omega) = 1$ (so $\|[\mathbf{1}_\Omega]\|_{L_1(\mu)} = 1 \ne 0$). Theorem 1.2(1) therefore forbids any isomorphic embedding $\ell_{p,1}(\mathbb{K}) \widehat{\otimes}_\pi L_1(\mu) \hookrightarrow L_{p,1}(0, 1) \widehat{\otimes}_\pi L_1(\mu)$.
+
+\emph{($\Leftarrow$) Positive nonatomic part cancels the nonembedding.} Suppose $\mu(S) > 0$, and form the normalized Borel probability measure $\widetilde{\nu} = \mu(S)^{-1} (\mu\vert_S)$, which satisfies $\widetilde{\nu}(\{\omega\}) = 0$ for every $\omega \in \Omega$. Pushing $\widetilde{\nu}$ along the injective Borel embedding $\iota : \Omega \to \mathbb{R}$ gives an atomless Borel probability measure $\nu = \iota_* \widetilde{\nu}$ on $\mathbb{R}$. Its cumulative distribution function $G(x) = \nu((-\infty, x])$ is nondecreasing (hence Borel measurable) and, because $\nu(\{a\}) = 0$ for every $a \in \mathbb{R}$, satisfies $G_* \nu = \mu_I$: for every $u \in (0, 1)$, setting $a = \sup\{x \in \mathbb{R} : G(x) < u\}$ and combining $\nu((-\infty, a)) = \nu((-\infty, a])$ with monotone approximation yields $\nu(\{x \in \mathbb{R} : G(x) < u\}) = u$, whence $G_* \nu((0, u)) = u = \mu_I((0, u))$ and $\pi$-$\lambda$ uniqueness gives $G_* \nu = \mu_I$. Pulling back along $\phi = G \circ \iota$ gives the isometric embedding $T_S : L_1((0, 1); \mathbb{K}) \hookrightarrow L_1(\Omega, \mu; \mathbb{K})$, $(T_S g)(\omega) = \mathbf{1}_S(\omega)\, g(\phi(\omega))$, which satisfies $\|T_S g\|_{L_1(\mu)} = \mu(S)\, \|g\|_{L_1(0, 1)}$ with $\mu(S) > 0$.
+
+Together with the universal quantile linear isometry of Section 5.1---applied both to $(\Omega, \mu)$ to give an isometric embedding $L_1(\Omega, \mu; \mathbb{K}) \hookrightarrow L_1((0, 1); \mathbb{K})$, and to the standard Borel product $((0, 1)^2, \mu_I \otimes \mu_I)$ to give an isometric embedding $L_1((0, 1)^2; \mathbb{K}) \hookrightarrow L_1((0, 1); \mathbb{K})$---and two functorial facts from Proposition 2.4(2), the desired embedding decomposes into a single direct chain:
+
+\begin{enumerate}
+\item \emph{Bochner functoriality against $L_1$:} Whenever $E_1 \hookrightarrow E_2$ via an operator $T$ satisfying $\|T v\|_{E_2} \ge c \|v\|_{E_1}$, integrating pointwise over any measure space $(\Omega', \nu')$ gives an isomorphic embedding $L_1(\nu'; E_1) \hookrightarrow L_1(\nu'; E_2)$, and hence $E_1 \widehat{\otimes}_\pi L_1(\nu') \hookrightarrow E_2 \widehat{\otimes}_\pi L_1(\nu')$ by Proposition 2.4(2) (and symmetrically $L_1(\nu') \widehat{\otimes}_\pi E_1 \hookrightarrow L_1(\nu') \widehat{\otimes}_\pi E_2$).
+\item \emph{Fubini isometry:} The multiplication map $f \otimes g \mapsto ((s, t) \mapsto f(s) g(t))$ extends to an isometric embedding $L_1((0, 1); \mathbb{K}) \widehat{\otimes}_\pi L_1((0, 1); \mathbb{K}) \hookrightarrow L_1((0, 1)^2; \mathbb{K})$, checked to preserve norms on integrable $L_1(0, 1)$-valued simple functions via Proposition 2.4(2) and Fubini's theorem.
+\end{enumerate}
+
+Composing Theorem 5.1, the quantile isometries on $(\Omega, \mu)$ and $(0, 1)^2$, the diffuse pullback $T_S$, and the rank-one embedding $h \mapsto \mathbf{1}_{(0, 1)} \otimes h$ (noting $\|\mathbf{1}_{(0, 1)}\|_{p,1} = p > 0$) yields
+\begin{equation}\tag{5.5}
+\begin{aligned}
+\ell_{p,1}(\mathbb{K}) \widehat{\otimes}_\pi L_1(\mu)
+&\hookrightarrow L_1(0, 1) \widehat{\otimes}_\pi L_1(\mu)
+\hookrightarrow L_1(0, 1) \widehat{\otimes}_\pi L_1(0, 1) \\
+&\hookrightarrow L_1\bigl((0, 1)^2\bigr)
+\hookrightarrow L_1(0, 1)
+\hookrightarrow L_1(\mu)
+\hookrightarrow L_{p,1}(0, 1) \widehat{\otimes}_\pi L_1(\mu),
+\end{aligned}
+\end{equation}
+completing the proof of Theorem 1.3(2).
+\end{proof}
+
+\subsection{Proof of Theorem 1.5 (the lower endpoint \texorpdfstring{$p = 1$}{p = 1})}
+
+\begin{proof}[Proof of Theorem 1.5]
+At $p = 1$, Proposition 2.1(1) reduces to $\|f\|_{1,1} = \int_0^\infty d_f(s)\, ds = \int_\Omega \|f\|\, d\mu = \|f\|_{L_1(\mu)}$ for every measure space $(\Omega, \mu)$. Let $I_n = (2^{-(n+1)}, 2^{-n}) \subseteq (0, 1)$ for $n \in \mathbb{N}$; these open intervals are pairwise disjoint and satisfy $\mu_I(I_n) = 2^{-(n+1)}$. Define $J : \ell_{1,1}(\mathbb{K}) \to L_{1,1}((0, 1); \mathbb{K})$ and $P : L_{1,1}((0, 1); \mathbb{K}) \to \ell_{1,1}(\mathbb{K})$ by
+\[
+(J x)(t) = \sum_{n=0}^\infty 2^{n+1} x_n\, \mathbf{1}_{I_n}(t), \qquad (P g)_n = \int_{I_n} g(t)\, dt.
+\]
+By disjointness of $(I_n)_{n \ge 0}$ and Tonelli's theorem, $\|J x\|_{1,1} = \sum_{n=0}^\infty 2^{n+1} |x_n| \mu_I(I_n) = \sum_{n=0}^\infty |x_n| = \|x\|_{\ell_{1,1}}$, $\|P g\|_{\ell_{1,1}} \le \sum_{n=0}^\infty \int_{I_n} \|g(t)\|\, dt \le \|g\|_{1,1}$, and $(P(J x))_n = 2^{n+1} x_n \mu_I(I_n) = x_n$ for every $n \in \mathbb{N}$. Thus $J$ is an isometric $1$-complemented embedding with contractive left inverse $P$. For any $\mathbb{K}$-Banach space $X$, complemented functoriality of $\widehat{\otimes}_\pi$ gives the bounded linear operator $J \widehat{\otimes}_\pi \mathrm{id}_X : \ell_{1,1}(\mathbb{K}) \widehat{\otimes}_\pi X \to L_{1,1}((0, 1); \mathbb{K}) \widehat{\otimes}_\pi X$ with contractive left inverse $P \widehat{\otimes}_\pi \mathrm{id}_X$, hence $\|z\|_\pi \le \|(J \widehat{\otimes}_\pi \mathrm{id}_X)(z)\|_\pi \le \|z\|_\pi$, a $1$-complemented linear isometry.
+\end{proof}
+
+\section{Formal Verification in Lean 4}
+
+{\raggedright
+The complete development---including the Banach-space theory of $L_{p,1}(\Omega, \mu; \mathbb{K})$, the completed projective tensor product $E \widehat{\otimes}_\pi F$, the Grothendieck $\ell_1$ and Bochner $L_1$ isometries, the dimension-free $(1/3)$-net sphere decomposition, the nonreflexive gliding-hump, Khintchine, and Bochner equi-integrability lemmas, the decoupled three-zone proof across $1 < p < 2$, $p = 2$, and $2 < p < \infty$, the dyadic Bernoulli--Rademacher embedding $\ell_{p,1} \hookrightarrow L_1(0, 1)$, the standard Borel $L_1(\Omega, \mu)$ dichotomy, the super-quadratic reversal, and the $p = 1$ endpoint---is formalized and mechanically verified in Lean 4 with Mathlib inside \leanid{namespace Arxiv261127153} using five public imports (\leanid{Mathlib.\allowbreak Analysis.\allowbreak Normed.\allowbreak Lp.\allowbreak lpSpace}, \leanid{Mathlib.\allowbreak Analysis.\allowbreak Normed.\allowbreak Module.\allowbreak HahnBanach}, \leanid{Mathlib.\allowbreak Analysis.\allowbreak SpecialFunctions.\allowbreak Integrals.\allowbreak Basic}, \leanid{Mathlib.\allowbreak MeasureTheory.\allowbreak Constructions.\allowbreak Polish.\allowbreak EmbeddingReal}, and \leanid{Mathlib.\allowbreak MeasureTheory.\allowbreak Function.\allowbreak SimpleFuncDenseLp}) together with two private imports (\leanid{Mathlib.\allowbreak Analysis.\allowbreak Normed.\allowbreak Module.\allowbreak Completion} and \leanid{Mathlib.\allowbreak Analysis.\allowbreak SpecialFunctions.\allowbreak ImproperIntegrals}).\par}
+
+Every exported theorem depends strictly on the three standard Lean foundational principles (\leanid{propext}, \leanid{Classical.choice}, and \leanid{Quot.sound}), and the formalization compiles cleanly with default heartbeat limits and zero warnings under the Mathlib standard linter set. All internal auxiliary declarations are marked \leanid{private}, and all ten exported definitions and all eleven exported theorem signatures are purely definitional without proof terms. Every public theorem is formulated representation-independently in terms of arbitrary Banach-space realizations satisfying \leanid{IsLorentzSpace} and \leanid{IsProjectiveTensor} (which are unconditionally inhabited by \leanid{exists\_isLorentzSpace\_one} and \leanid{exists\_isProjectiveTensor}). Table 2 records all twenty-one public declarations of \leanid{Arxiv261127153} in source order with their exact line anchors.
+
+\begin{table}[htbp]
+\centering
+\caption{Public declarations in namespace \texttt{Arxiv261127153} (\texttt{Arxiv261127153.lean}).}
+\label{tab:decls}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.44\textwidth}l>{\raggedright\arraybackslash}p{0.43\textwidth}@{}}
+\toprule
+Declaration and source line & Kind & Mathematical content \\
+\midrule
+\leandecl{unitIntervalMeasure}{56} & \texttt{def} & Lebesgue probability measure on $(0, 1) \subseteq \mathbb{R}$ \\
+\leandecl{decreasingRearrangement}{60} & \texttt{def} & Decreasing rearrangement $f^*_\mu(t) \in [0, \infty]$ \\
+\leandecl{eLorentzNorm}{67} & \texttt{def} & Lorentz functional $\|f\|_{L_{p,q}(\mu)} \in [0, \infty]$ \\
+\leandecl{IsLorentzSpace}{76} & \texttt{def} & Isomorphic model of $L_{p,q}(\Omega, \mu; \mathbb{K})$ \\
+\leandecl{IsomorphicallyEmbeds}{86} & \texttt{def} & Isomorphic linear embedding $E \hookrightarrow F$ \\
+\leandecl{IsComplementedSubspace}{92} & \texttt{def} & Complemented subspace embedding \\
+\leandecl{IsL1FDD}{100} & \texttt{def} & $\ell_1$-FDD $X \simeq (\bigoplus_n F_n)_{\ell_1}$, $0 < \dim F_n < \infty$ \\
+\leandecl{IsInStabilizationClass}{110} & \texttt{def} & Stabilization class $\mathcal{C}_{\mathbb{K}}^{\mathrm{comp}}$ \\
+\leandecl{IsProjectiveTensor}{120} & \texttt{def} & Isometric universal property of $E \widehat{\otimes}_\pi F$ \\
+\leandecl{HasPositiveNonatomicPart}{132} & \texttt{def} & Diffuse part $\mu(\{\omega : \mu(\{\omega\}) = 0\}) > 0$ \\
+\midrule
+\leandecl{exists\_isLorentzSpace\_one}{1445} & \texttt{theorem} & Prop.\ 2.1(3): Banach space $L_{p,1}(\Omega, \mu; \mathbb{K})$ \\
+\leandecl{exists\_isProjectiveTensor}{1816} & \texttt{theorem} & Existence of $E \widehat{\otimes}_\pi F$ \\
+\leandecl{stabilizationClass\_nonembedding}{6358} & \texttt{theorem} & Thm.\ 1.2(1): nonembedding for $X \in \mathcal{C}_{\mathbb{K}}^{\mathrm{comp}}$ \\
+\leandecl{arxiv\_2611\_27153}{6383} & \texttt{theorem} & Thm.\ 1.1: $q = 1$ $\ell_1$-FDD nonembedding, $p > 1$ \\
+\leandecl{base\_lorentz\_nonembedding}{6411} & \texttt{theorem} & Thm.\ 1.2(2): $\ell_{p,1}(\mathbb{K}) \not\hookrightarrow L_{p,1}((0, 1); \mathbb{K})$ \\
+\leandecl{finiteBlock\_l1Sum\_nonembedding}{6479} & \texttt{theorem} & Thm.\ 1.2(3): $\ell_{p,1}(\mathbb{K}) \not\hookrightarrow (\bigoplus_n \ell_{p,1}^{n+1}(\mathbb{K}))_{\ell_1}$ \\
+\leandecl{scalar\_L1\_nonembedding\_superquadratic}{6490} & \texttt{theorem} & Thm.\ 1.4: $L_1(\mu)$ nonembedding for $p > 2$ \\
+\leandecl{l1\_isomorphicallyEmbeds\_lorentzSeq}{6699} & \texttt{theorem} & Thm.\ 1.2(4): $\ell_1(\mathbb{K}) \hookrightarrow \ell_{p,1}(\mathbb{K})$ for $p \ge 1$ \\
+\leandecl{endpoint\_p1\_projectiveTensor\_embeds}{6822} & \texttt{theorem} & Thm.\ 1.5: complemented $p = 1$ embedding \\
+\leandecl{lorentzSeq\_isomorphicallyEmbeds\_L1}{8023} & \texttt{theorem} & Thms.\ 1.3(1), 5.1: $\ell_{p,1}(\mathbb{K}) \hookrightarrow L_1(0, 1)$, $1 < p < 2$ \\
+\leandecl{scalar\_L1\_dichotomy\_subquadratic}{8507} & \texttt{theorem} & Thm.\ 1.3(2): $L_1(\Omega, \mu)$ dichotomy, $1 < p < 2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{11}
+
+\bibitem{CarothersDilworth1988}
+N. L. Carothers and S. J. Dilworth, \emph{Subspaces of $L_{p,q}$}, Proc. Amer. Math. Soc. \textbf{104} (1988), no.~2, 537--545, \doi{10.1090/S0002-9939-1988-0962825-8}.
+
+\bibitem{HuangSadovskayaSukochevZanin2025}
+J. Huang, O. Sadovskaya, F. Sukochev, and D. Zanin, \emph{Lack of isomorphic embeddings of sequence space $\ell_{p,q}$ into $L_{p,q}(\mathcal{M}, \tau)$ over a noncommutative probability space}, Adv. Math. \textbf{482} (2025), 110571, \doi{10.1016/j.aim.2025.110571}.
+
+\bibitem{HuangSukochev2021}
+J. Huang and F. Sukochev, \emph{Isomorphic classification of $L_{p,q}$-spaces, II}, J. Funct. Anal. \textbf{280} (2021), no.~12, 108994, \doi{10.1016/j.jfa.2021.108994}.
+
+\bibitem{KaminskaMaligrandaPersson1998}
+A. Kami\'nska, L. Maligranda, and L. E. Persson, \emph{Convexity, concavity, type and cotype of Lorentz spaces}, Indag. Math. (N.S.) \textbf{9} (1998), no.~3, 367--382, \doi{10.1016/S0019-3577(98)80006-2}.
+
+\bibitem{KuryakovSukochev2015}
+A. Kuryakov and F. Sukochev, \emph{Isomorphic classification of $L_{p,q}$-spaces}, J. Funct. Anal. \textbf{269} (2015), no.~8, 2611--2630, \doi{10.1016/j.jfa.2015.06.012}.
+
+\bibitem{LindenstraussTzafriri1977}
+J. Lindenstrauss and L. Tzafriri, \emph{Classical Banach Spaces I}, Ergebnisse der Mathematik und ihrer Grenzgebiete, vol.~92, Springer-Verlag, Berlin--Heidelberg, 1977, \doi{10.1007/978-3-642-66557-8}.
+
+\bibitem{LindenstraussTzafriri1979}
+J. Lindenstrauss and L. Tzafriri, \emph{Classical Banach Spaces II}, Ergebnisse der Mathematik und ihrer Grenzgebiete, vol.~97, Springer-Verlag, Berlin--Heidelberg, 1979, \doi{10.1007/978-3-662-35347-9}.
+
+\bibitem{Lorentz1950}
+G. G. Lorentz, \emph{Some new functional spaces}, Ann. of Math. (2) \textbf{51} (1950), no.~1, 37--55, \doi{10.2307/1969496}.
+
+\bibitem{Ryan2002}
+R. A. Ryan, \emph{Introduction to Tensor Products of Banach Spaces}, Springer Monographs in Mathematics, Springer-Verlag, London, 2002, \doi{10.1007/978-1-4471-3903-4}.
+
+\bibitem{SadovskayaSukochev2018}
+O. Sadovskaya and F. Sukochev, \emph{Isomorphic classification of $L_{p,q}$-spaces: the case $p = 2$, $1 \le q < 2$}, Proc. Amer. Math. Soc. \textbf{146} (2018), no.~9, 3975--3984, \doi{10.1090/proc/14058}.
+
+\bibitem{XuFangLiu2026}
+Ying Xu, Zhiyao Fang, and Qi Liu, \emph{Isomorphic nonembeddings of Lorentz spaces under tensor products}, preprint (2026), arXiv:2611.27153, \url{https://arxiv.org/abs/2611.27153}.
+
+\end{thebibliography}
+
+\end{document}

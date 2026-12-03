@@ -1,0 +1,173 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Isomorphic Nonembeddings of Nonreflexive Lorentz Spaces at the Threshold q = 1 Under Projective Tensor Products (arXiv:2611.27153)"
+  description: >-
+    Lean 4 resolution of the nonreflexive q = 1 Lorentz projective-tensor
+    nonembedding problem of Ying Xu, Zhiyao Fang, and Qi Liu (Isomorphic
+    nonembeddings of Lorentz spaces under tensor products, arXiv:2611.27153,
+    Remark 3.10), with companion AMS LaTeX paper in paper/arxiv_2611_27153.tex.
+    Over K in {R, C} and every 1 < p < infinity (including p = 2), proves that
+    l_{p,1}(K) \hat{\otimes}_\pi Y does not isomorphically embed into
+    L_{p,1}((0, 1); K) \hat{\otimes}_\pi X for any nontrivial K-Banach space Y
+    and any K-Banach space X admitting an l_1 finite-dimensional decomposition,
+    and more generally any X isomorphic to a complemented subspace of a
+    countable l_1-direct sum of finite-dimensional spaces; deduces
+    l_{p,1}(K) \not\hookrightarrow L_{p,1}((0, 1); K) and
+    l_{p,1}(K) \not\hookrightarrow (\bigoplus_{n >= 0} l_{p,1}^{n+1}(K))_{l_1}
+    while witnessing nonreflexivity via l_1(K) \hookrightarrow l_{p,1}(K) for
+    all p >= 1. Establishes the sharp phase boundaries: for 1 < p < 2, an
+    explicit embedding l_{p,1}(K) \hookrightarrow L_1((0, 1); K) and the
+    atomic/nonatomic L_1(Omega, mu; K) stabilization equivalence on standard
+    Borel probability spaces; for 2 < p < infinity, its unconditional reversal
+    l_{p,1}(K) \hat{\otimes}_\pi Y \not\hookrightarrow
+    L_{p,1}((0, 1); K) \hat{\otimes}_\pi L_1(Omega, mu; K) on arbitrary measure
+    spaces; and at p = 1, the complemented embedding
+    l_{1,1}(K) \hat{\otimes}_\pi X \hookrightarrow
+    L_{1,1}((0, 1); K) \hat{\otimes}_\pi X.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.FA"]
+  msc2020: ["46B03", "46B28", "46E30", "46M05"]
+
+sources:
+  - title: "Isomorphic Nonembeddings of Nonreflexive Lorentz Spaces at the Threshold q = 1 Under Projective Tensor Products"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/arxiv_2611_27153.tex"
+    relationship: "other"
+    note: "Original complete proofs resolving the nonreflexive q = 1 Lorentz projective-tensor nonembedding problem across all 1 < p < infinity (including p = 2) over K in {R, C} for l_1-FDD factors and the full stabilization class of complemented subspaces of countable l_1-sums of finite-dimensional spaces, together with the sub-quadratic embedding l_{p,1}(K) \\hookrightarrow L_1((0, 1); K) and standard Borel probability L_1(Omega, mu; K) dichotomy (1 < p < 2), the unconditional super-quadratic L_1(Omega, mu; K) nonembedding reversal (2 < p < infinity), and the p = 1 complemented endpoint, formalized in Lean 4 with 24-page companion AMS LaTeX paper (paper/arxiv_2611_27153.tex, paper/arxiv_2611_27153.pdf)."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Isomorphic nonembeddings of Lorentz spaces under tensor products"
+    authors:
+      - "Ying Xu"
+      - "Zhiyao Fang"
+      - "Qi Liu"
+    id: "https://arxiv.org/abs/2611.27153"
+    type: "paper"
+    location: "arXiv:2611.27153v1 (November 20, 2026)"
+    relationship: "background"
+    note: "Proves reflexive Lorentz projective-tensor nonembeddings l_{p,q} \\hat{\\otimes}_\\pi Y \\not\\hookrightarrow L_{p,q}(0, 1) \\hat{\\otimes}_\\pi X for 1 < p, q < infinity (p != q) when X admits an l_1-FDD (Theorem 3.8 and Corollary 3.9) or lies in the stabilization class of complemented subspaces of countable l_1-sums of finite-dimensional spaces (Proposition 5.6 and Theorem 5.7), establishes the scalar L_1(mu) dichotomy for 1 < q < p < 2 (Theorem 3.12), and isolates in Remark 3.10 the unresolved nonreflexive threshold q = 1 across 1 < p < infinity."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete self-contained proof in Arxiv261127153 of all eleven exported
+    theorems over K in {R, C}, including unconditional Banach-space
+    realizations of L_{p,1}(Omega, mu; K) for every p >= 1 and completed
+    projective tensor products E \hat{\otimes}_\pi F, projective-tensor
+    nonembeddings across all l_1-FDD factors and complemented subspaces of
+    countable l_1-sums of finite-dimensional spaces for every 1 < p < infinity
+    (including p = 2), base nonembedding l_{p,1}(K) \not\hookrightarrow
+    L_{p,1}((0, 1); K), unbounded-block nonembedding into
+    (\bigoplus_{n >= 0} l_{p,1}^{n+1}(K))_{l_1}, nonreflexivity embedding
+    l_1(K) \hookrightarrow l_{p,1}(K) for p >= 1, the dyadic
+    Bernoulli-Rademacher embedding l_{p,1}(K) \hookrightarrow L_1((0, 1); K)
+    and standard Borel probability L_1(Omega, mu; K) stabilization dichotomy
+    for 1 < p < 2, the unconditional super-quadratic L_1(Omega, mu; K)
+    nonembedding for 2 < p < infinity on arbitrary measure spaces, and the
+    p = 1 projective-tensor embedding endpoint.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing mathematical proof discovery, Lean 4 formalization, independent referee and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 2 hours end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from arXiv:2611.27153v1 Remark 3.10 (November 20, 2026); formalized directly over minimal Mathlib imports without sorry, decide tactic, native_decide, heartbeat overrides, or custom axioms, and audited independently."
+  spend_usd: "not tracked"
+  notes: "Human author directed problem selection, prior-art verification, and submission review; Gemini agents developed the nonreflexive gliding-hump, dimension-free sphere-net, Bochner L_{p,1}-equi-integrability, three-zone Rademacher (including p = 2 harmonic-weight), dyadic Bernoulli-Rademacher, and standard Borel dichotomy proofs, formalized Arxiv261127153.lean, and prepared paper/arxiv_2611_27153.tex."
+
+fidelity:
+  divergences: >-
+    None. All ten public definitions (unitIntervalMeasure,
+    decreasingRearrangement, eLorentzNorm, IsLorentzSpace, IsomorphicallyEmbeds,
+    IsComplementedSubspace, IsL1FDD, IsInStabilizationClass, IsProjectiveTensor,
+    and HasPositiveNonatomicPart) are representation-independent and formulated
+    without proof tactics over any scalar field K satisfying [RCLike K], with
+    unconditional existence theorems exists_isLorentzSpace_one and
+    exists_isProjectiveTensor ensuring non-vacuity of every universal statement
+    and covering both K = R and K = C and every 1 < p < infinity including p = 2.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel, leanchecker, and comparator across all eleven exported theorems (zero sorry, zero decide tactic or native_decide, zero maxHeartbeats overrides, strictly standard axioms propext, Classical.choice, and Quot.sound), verbatim fidelity check against Remark 3.10, Theorem 3.8, Corollary 3.9, Theorem 3.12, Proposition 5.6, and Theorem 5.7 of arXiv:2611.27153v1, and programmatic declaration-level alignment check against paper/arxiv_2611_27153.tex."
+
+alignment:
+  namespace: "Arxiv261127153"
+  statements:
+    - source: "Proposition 2.1 (paper/arxiv_2611_27153.tex); unconditional Banach-space realization of L_{p,1}(alpha, mu; K)"
+      lean: "Arxiv261127153.exists_isLorentzSpace_one"
+      module: "Arxiv261127153"
+      status: "proved"
+      note: "Proves that for every K in {R, C}, every p >= 1, and every measure space (alpha, mu), there exists a complete K-normed space satisfying IsLorentzSpace K mu p 1."
+    - source: "Definition 2.3 and Section 2.2 (paper/arxiv_2611_27153.tex); unconditional existence of completed projective tensor products"
+      lean: "Arxiv261127153.exists_isProjectiveTensor"
+      module: "Arxiv261127153"
+      status: "proved"
+      note: "Proves that for every K in {R, C} and all K-Banach spaces E and F, there exists a complete K-normed space satisfying the isometric bilinear universal property IsProjectiveTensor K E F."
+    - source: "Theorem 1.2(1) (paper/arxiv_2611_27153.tex); nonembedding across the complemented l_1-sum stabilization class"
+      lean: "Arxiv261127153.stabilizationClass_nonembedding"
+      module: "Arxiv261127153"
+      status: "proved"
+      note: "Proves that for K in {R, C}, every 1 < p < infinity, any X in IsInStabilizationClass K X (complemented in a countable l_1-direct sum of finite-dimensional spaces), and any nontrivial Y, l_{p,1}(K) \\hat{\\otimes}_\\pi Y does not isomorphically embed into L_{p,1}((0, 1); K) \\hat{\\otimes}_\\pi X."
+    - source: "Theorem 1.1 (paper/arxiv_2611_27153.tex); resolution of arXiv:2611.27153 Remark 3.10 for all 1 < p < infinity at q = 1"
+      lean: "Arxiv261127153.arxiv_2611_27153"
+      module: "Arxiv261127153"
+      status: "proved"
+      note: "Proves that for K in {R, C}, every 1 < p < infinity (including p = 2), any K-Banach space X admitting an l_1-FDD, and any nontrivial K-Banach space Y, l_{p,1}(K) \\hat{\\otimes}_\\pi Y does not isomorphically embed into L_{p,1}((0, 1); K) \\hat{\\otimes}_\\pi X."
+    - source: "Theorem 1.2(2) (paper/arxiv_2611_27153.tex); base Lorentz nonembedding for all 1 < p < infinity"
+      lean: "Arxiv261127153.base_lorentz_nonembedding"
+      module: "Arxiv261127153"
+      status: "proved"
+      note: "Proves that for K in {R, C} and every 1 < p < infinity (including p = 2), l_{p,1}(K) does not isomorphically embed into L_{p,1}((0, 1); K)."
+    - source: "Theorem 1.2(3) (paper/arxiv_2611_27153.tex); nonembedding into the l_1-direct sum of finite-dimensional Lorentz blocks l_{p,1}^{n+1}(K)"
+      lean: "Arxiv261127153.finiteBlock_l1Sum_nonembedding"
+      module: "Arxiv261127153"
+      status: "proved"
+      note: "Proves that for K in {R, C} and every 1 < p < infinity, l_{p,1}(K) does not isomorphically embed into (\\bigoplus_{n : N} l_{p,1}^{n+1}(K))_{l_1}."
+    - source: "Theorem 1.4 (paper/arxiv_2611_27153.tex); unconditional super-quadratic nonembedding for arbitrary scalar L_1(Omega, mu; K) factors"
+      lean: "Arxiv261127153.scalar_L1_nonembedding_superquadratic"
+      module: "Arxiv261127153"
+      status: "proved"
+      note: "Proves that for K in {R, C}, every p > 2, every measure space (Omega, mu), and every nontrivial K-Banach space Y, l_{p,1}(K) \\hat{\\otimes}_\\pi Y does not isomorphically embed into L_{p,1}((0, 1); K) \\hat{\\otimes}_\\pi L_1(Omega, mu; K)."
+    - source: "Theorem 1.2(4) (paper/arxiv_2611_27153.tex); isomorphic embedding l_1(K) \\hookrightarrow l_{p,1}(K) witnessing nonreflexivity"
+      lean: "Arxiv261127153.l1_isomorphicallyEmbeds_lorentzSeq"
+      module: "Arxiv261127153"
+      status: "proved"
+      note: "Proves that for K in {R, C} and every p >= 1, l_1(K) isomorphically embeds into l_{p,1}(K)."
+    - source: "Theorem 1.5 (paper/arxiv_2611_27153.tex); projective-tensor embedding at the lower endpoint p = 1"
+      lean: "Arxiv261127153.endpoint_p1_projectiveTensor_embeds"
+      module: "Arxiv261127153"
+      status: "proved"
+      note: "Proves that for K in {R, C} and every K-Banach space X, l_{1,1}(K) \\hat{\\otimes}_\\pi X isomorphically embeds into L_{1,1}((0, 1); K) \\hat{\\otimes}_\\pi X."
+    - source: "Theorem 1.3(1) and Theorem 5.1 (paper/arxiv_2611_27153.tex); sub-quadratic embedding l_{p,1}(K) \\hookrightarrow L_1((0, 1); K)"
+      lean: "Arxiv261127153.lorentzSeq_isomorphicallyEmbeds_L1"
+      module: "Arxiv261127153"
+      status: "proved"
+      note: "Proves that for K in {R, C} and every 1 < p < 2, l_{p,1}(K) isomorphically embeds into L_1((0, 1); K) via dyadic level-scaled asymmetric Bernoulli-Rademacher variables."
+    - source: "Theorem 1.3(2) (paper/arxiv_2611_27153.tex); standard Borel probability L_1(Omega, mu; K) stabilization dichotomy for 1 < p < 2"
+      lean: "Arxiv261127153.scalar_L1_dichotomy_subquadratic"
+      module: "Arxiv261127153"
+      status: "proved"
+      note: "Proves that for K in {R, C}, every 1 < p < 2, and any standard Borel probability space (Omega, mu), l_{p,1}(K) \\hat{\\otimes}_\\pi L_1(Omega, mu; K) isomorphically embeds into L_{p,1}((0, 1); K) \\hat{\\otimes}_\\pi L_1(Omega, mu; K) iff mu has a positive nonatomic part."
