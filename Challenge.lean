@@ -5,8 +5,12 @@ public import Mathlib.Analysis.Normed.Module.HahnBanach
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.MeasureTheory.Constructions.Polish.EmbeddingReal
 public import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
+public import Mathlib.Analysis.Normed.Module.Completion
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
 @[expose] public section
+
+set_option maxSynthPendingDepth 3
 
 namespace Arxiv261127153
 
