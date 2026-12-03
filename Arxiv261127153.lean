@@ -4372,7 +4372,7 @@ private lemma cb {K : Type*} [RK K] {p : R} (h6 : 1 < p) [Fact (1 ≤ p)] (S : b
        (a g).coeFn_toLp] with u h1 h2 h3
       have e : (((c • (a g).toLp _) : Lp _ 1 m) : Unit → _) u = c • g := by rw [h2,pS,h3]
       exact h1.trans e.symm }
-   1 (fun g => by rw [u1]; simpa [F3 (a g).aestronglyMeasurable, m] using (lT (a g)).le)
+   1 (fun g => by rw [u1]; simpa [F3 (a g).aestronglyMeasurable, m] using (lT _ (a g)).le)
  intro y hγ; obtain ⟨d,hδ,f⟩ := ca m h6 (i.comp S) y hγ; refine ⟨d,hδ,fun k => ?_⟩
  have hk := f k; have b : (i (S (bl K p k)) : Unit → bf K p) () = S (bl K p k) := by
   have h := (a (S (bl K p k))).coeFn_toLp; exact (ae_dirac_iff (p := fun u : Unit =>
