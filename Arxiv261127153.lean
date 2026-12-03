@@ -8173,7 +8173,7 @@ private lemma dh.{u} {W : Type u} [MS W] [StandardBorelSpace W] (K : Type u) [RK
  refine ⟨fun _ => K, fun _ => inferInstance, fun _ => inferInstance, fun _ => inferInstance,
   ⟨J,R,fun f => ?_⟩⟩
  rw [lE]; have V : ∀ᵐ o ∂m, o ∈ Atoms := ae_iff.mpr (by
-  simpa [Atoms,pos_iff_ne_zero] using D)
+  convert D using 2)
  have B : (R (J f) : W → K) =ᵐ[m] Rfn (J f) := (e (J f)).coeFn_toLp
  filter_upwards [B, V] with o h1 hω
  rw [h1]; dsimp [Rfn,J,LinearMap.mkContinuous_apply,LinearMap.coe_mk,AddHom.coe_mk,Jfn]
@@ -8299,7 +8299,7 @@ private lemma di {W : Type*} [MS W] [StandardBorelSpace W] (K : Type*) [RK K] (m
   have h1 : Measure.map (G ∘ emb) μ0 = uI := by
    rw [← Measure.map_map i.measurable o.measurable]; exact O
   have h2 : m.restrict S = m S • μ0 := by simp [μ0,smul_smul,ENNReal.mul_inv_cancel s.ne' l]
-  rw [h2,Measure.map_smul,h1]; exact H
+  rw [h2,Measure.map_smul,h1]; exact H.aemeasurable
  have k : ∀ (g : R → K), Mb g → eLpNorm (S.indicator (g ∘ G ∘ emb)) 1 m = m S * eLpNorm g 1 uI :=
   fun g p => by
    rw [F3 ((p.comp H).aestronglyMeasurable.indicator Y), F3 p.aestronglyMeasurable,
