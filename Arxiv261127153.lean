@@ -1360,7 +1360,7 @@ private instance : CS (LS 𝕜 μ p) := by
    · simp [g,hx]
    · simp only [g,x6 hx,← ENNReal.tsum_eq_iSup_nat]
      refine nT hx ?_
-     exact ENNReal.tsum_comp_le_tsum_of_injective (D3 N) _
+     exact ENNReal.tsum_comp_le_tsum_of_injective (D3 N) (fun n => (‖(u n).1 x‖₊ : R8))
   have hD : ∀ᵐ x ∂μ, ‖sFn x - ∑ n ∈ Finset.range N, (u n).1 x‖ ≤ ‖(⨆ K, g K x).toReal‖ := by
    filter_upwards [d, (ae_iff.mpr (by simpa using b) :
     ∀ᵐ x ∂μ, (∑' n : ℕ, (‖(u n).1 x‖₊ : R8)) ≠ ⊤)] with x hx Q
@@ -1479,11 +1479,11 @@ private noncomputable def aD (K : Type*) [RK K] {E F : Type*} [NG E] [NS K E]
 private lemma aE (K : Type*) [RK K] {E F : Type*} [NG E] [NS K E] [NG F] [NS K F] (u : TP K E F) :
  {r : R | ∃ (n : ℕ) (x : Fin n → E) (y : Fin n → F),
   u = ∑ i, x i ⊗ₜ[K] y i ∧ r = ∑ i, ‖x i‖ * ‖y i‖}.Nonempty := by
- refine TensorProduct.induction_on u ?_ ?_ ?_
- · exact ⟨0,0,Fin.elim0,Fin.elim0,by simp,by simp⟩
- · intro x y
+ induction u using TensorProduct.induction_on with
+ | zero => exact ⟨0,0,Fin.elim0,Fin.elim0,by simp,by simp⟩
+ | tmul x y =>
    exact ⟨‖x‖ * ‖y‖,1,fun _ => x,fun _ => y,by simp,by simp⟩
- · rintro u₁ u₂ ⟨r1,n1,x₁,y₁,rfl,rfl⟩ ⟨r2,n2,x₂,y₂,rfl,rfl⟩
+ | add u₁ u₂ ih₁ ih₂ => rcases ih₁, ih₂ with ⟨⟨r1,n1,x₁,y₁,rfl,rfl⟩, ⟨r2,n2,x₂,y₂,rfl,rfl⟩⟩
    refine ⟨_,n1 + n2,Fin.append x₁ x₂,Fin.append y₁ y₂,?_,rfl⟩
    rw [Fin.sum_univ_add]; simp [Fin.append_left,Fin.append_right]
 private lemma aF (K : Type*) [RK K] {E F : Type*} [NG E] [NS K E] [NG F] [NS K F] (u : TP K E F) :
@@ -1561,9 +1561,9 @@ private lemma aV (K : Type*) [RK K] {E F G : Type*} [NG E] [NS K E] [NG F] [NS K
  (B : E →L[K] F →L[K] G) (u : TP K E F) :
  ‖TensorProduct.lift B.toLinearMap₁₂ u‖ ≤ ‖B‖ * aD K u := by
  by_cases hB : ‖B‖ = 0
- · have h0 : TensorProduct.lift B.toLinearMap₁₂ u = 0 := TensorProduct.induction_on u (map_zero _)
-     (fun x y => norm_le_zero_iff.mp <| by simpa [hB] using B.le_opNorm₂ x y)
-     (fun _ _ h₁ h₂ => by rw [map_add,h₁,h₂,u0])
+ · have h0 : TensorProduct.lift B.toLinearMap₁₂ u = 0 := by
+    induction u using TensorProduct.induction_on with | zero => simp | add _ _ a b => simp [a,b]
+     | tmul x y => exact norm_le_zero_iff.mp <| by simpa [hB] using B.le_opNorm₂ x y
    rw [h0,hB,y2,zero_mul]
  · have a : 0 < ‖B‖ := lt_of_le_of_ne (nN B) (Ne.symm hB)
    rw [← div_le_iff₀' a]; refine le_csInf (aE K u) fun r hr => ?_
@@ -1734,9 +1734,9 @@ private lemma et {G : Type*} [NG G] [NS 𝕜 G] [T2Space G] {L1 L2 : PT 𝕜 E F
  (h : ∀ x y, L1 (tm x y) = L2 (tm x y)) : L1 = L2 := by
  ext u
  refine UniformSpace.Completion.induction_on u (isClosed_eq L1.continuous L2.continuous) ?_
- rintro ⟨v⟩; refine TensorProduct.induction_on v ?_ (fun x y => by simpa [tmul_def] using h x y) ?_
- · change L1 0 = L2 0; simp
- · intro v₁ v₂ h₁ h₂
+ rintro ⟨v⟩; induction v using TensorProduct.induction_on with
+ | zero => change L1 0 = L2 0; simp
+ | tmul x y => simpa [tmul_def] using h x y | add v₁ v₂ h₁ h₂ =>
    change L1 (((⟨v₁⟩ : PA 𝕜 E F) + ⟨v₂⟩ : PA 𝕜 E F)) = L2 (((⟨v₁⟩ : PA 𝕜 E F) + ⟨v₂⟩ : PA 𝕜 E F))
    rw [C2,map_add,map_add,h₁,h₂]
 private noncomputable def lf {G : Type*} [NG G] [NS 𝕜 G] [CS G]
@@ -2012,7 +2012,7 @@ private lemma a1 {W α' G' : Type*} [MS W] [NG G'] (m : Measure W) (S : Finset �
 private lemma a2 {W E : Type*} [MS W] [NG E] {u : Measure W} (s : SF W E) (hs : Ig s u) :
  ‖(mY.mpr hs).toLp s‖ = ∑ v ∈ s.range, ‖v‖ * (u (s ⁻¹' {v})).toReal := by
  classical
- rw [lT,F3]; have a : (∫⁻ o, ‖s o‖ₑ ∂u) = ∑ v ∈ s.range, ‖v‖ₑ * u (s ⁻¹' {v}) := by
+ rw [lT,F3 hs.1]; have a : (∫⁻ o, ‖s o‖ₑ ∂u) = ∑ v ∈ s.range, ‖v‖ₑ * u (s ⁻¹' {v}) := by
   have hd : (s.range : Set E).PairwiseDisjoint (fun v : E => s ⁻¹' {v}) :=
    fun v₁ _ v₂ _ c => dL.mpr fun _ h₁ h₂ => c ((F6.mp h₁).symm.trans (F6.mp h₂))
   have hu : (⋃ v ∈ s.range, s ⁻¹' {v}) = univ := by ext o; simp
@@ -2468,7 +2468,7 @@ private noncomputable def bb {W : Type*} [MS W] (K : Type*) [RK K] (m : Measure 
      rw [h1,hg,pS,qM,mul_smul,h2,pS,h3]))
    1 (fun x g => by
     dsimp
-    rw [u1,lT,lD,F3,F3]
+    rw [u1,lT,lD,F3 (a x g).1,F3 (lA g)]
     have k : (∫⁻ w, ‖(g : W → K) w • x‖ₑ ∂m) = ‖x‖ₑ * ∫⁻ w, ‖(g : W → K) w‖ₑ ∂m := by
      rw [← q4 _ _ enorm_ne_top]; exact lC fun w => by simp [enorm_smul,mul_comm]
     rw [k,tU,toReal_enorm,u5])
@@ -2527,9 +2527,9 @@ private lemma bd (Q : Type*) [RK Q] (B F : Type*) [NG B] [NS Q B] [CS B] [NG F] 
  by_cases N : Subsingleton F
  · have : Subsingleton F := N
    refine ⟨0, Fin.elim0, fun l => Fin.elim0 l, fun u => ⟨Fin.elim0,?_,by simp⟩⟩
-   obtain ⟨v,rfl⟩ := A u; have hY : v = 0 := TensorProduct.induction_on v rfl
-    (fun x w => by rw [Subsingleton.elim w 0,TensorProduct.tmul_zero])
-    (fun _ _ h₁ h₂ => by rw [h₁,h₂,u0])
+   obtain ⟨v,rfl⟩ := A u; have hY : v = 0 := by
+    induction v using TensorProduct.induction_on with | zero => rfl | add _ _ h₁ h₂ => rw [h₁,h₂,u0]
+    | tmul x w => rw [Subsingleton.elim w 0,TensorProduct.tmul_zero]
    subst hY; simp; rfl
  · have : Nontrivial F := not_subsingleton_iff_nontrivial.mp N
    let _ := NormedSpace.restrictScalars R Q F; have : FD R F := FiniteDimensional.trans R Q F
@@ -2933,8 +2933,8 @@ private lemma bw {K : Type*} [RK K] {p : R} (hp : 1 ≤ p) {g : R → K} (hg : A
    simp [a]
 private noncomputable def bx (K : Type*) [RK K] (p : R) [Fact (1 ≤ p)] :
  bf K p →L[K] Lp K 1 uI := by
- have a : ∀ g : bf K p, MemLp (g.1 : R → K) 1 uI := fun g => ⟨g.1.aestronglyMeasurable, by
-   rw [F3]; refine lX ?_ g.2; simpa [enorm_eq_nnnorm] using bw (Fact.out : 1 ≤ p) g.1.aemeasurable⟩
+ have a : ∀ g : bf K p, MemLp (g.1 : R → K) 1 uI := fun g => let h := g.1.aestronglyMeasurable; ⟨h,
+   (F3 h).trans_lt (lX (by simpa [enorm_eq_nnnorm] using bw Fact.out g.1.aemeasurable) g.2)⟩
  exact LinearMap.mkContinuous
   { toFun := fun g => (a g).toLp (g.1 : R → K)
     map_add' := fun g1 g2 => by
@@ -2950,13 +2950,13 @@ private noncomputable def bx (K : Type*) [RK K] (p : R) [Fact (1 ≤ p)] :
       (a g).coeFn_toLp] with t h1 h2 h3 h4
      exact h1.trans (h2.trans (by rw [h3,pS,pS,h4])) }
   1 (fun g => by
-   rw [u1,D5,D6,lT,F3,LS.nd]; refine tM g.2.ne ?_
+   rw [u1,D5,D6,lT,F3 (a g).1,LS.nd]; refine tM g.2.ne ?_
    simpa [enorm_eq_nnnorm] using bw (Fact.out : 1 ≤ p) g.1.aemeasurable)
 private lemma bz (K : Type*) [RK K] (p : R) [Fact (1 ≤ p)] : ‖bx K p‖ ≤ 1 := D1 _ z0 fun g => by
-  have hmg : MemLp (g.1 : R → K) 1 uI := ⟨g.1.aestronglyMeasurable, F3.trans_lt
+  have hmg : MemLp (g.1 : R → K) 1 uI := let h := g.1.aestronglyMeasurable; ⟨h, (F3 h).trans_lt
     (lX (by simpa [enorm_eq_nnnorm] using bw (Fact.out : 1 ≤ p) g.1.aemeasurable) g.2)⟩
   have hcoe : (bx K p g : R → K) =ᵐ[uI] (g.1 : R → K) := hmg.coeFn_toLp
-  rw [u1,lD,eLpNorm_congr_ae hcoe,F3,LS.nd]; exact tM g.2.ne (by
+  rw [u1,lD,eLpNorm_congr_ae hcoe,F3 hmg.1,LS.nd]; exact tM g.2.ne (by
    simpa [enorm_eq_nnnorm] using bw (Fact.out : 1 ≤ p) g.1.aemeasurable)
 private noncomputable def bA (K : Type*) [RK K] (p : R) [Fact (1 ≤ p)]
  (E : Set R) (hE : MT E) : bf K p →L[K] bf K p := by
@@ -4063,7 +4063,7 @@ private lemma ca {W : Type*} [MS W] {Q : Type*} [RK Q] (u : Measure W) {p : R} (
     rw [← integral_sub (B A _) hW]; refine (integral_mono_ae ((B A _).sub hW)
      ((mY.mp (lP (S (bl Q p k) - (mY.mpr z).toLp sf))).norm)
      ?_).trans_eq (by
-      rw [lD,F3,y9 (lA _)])
+      rw [lD,F3 (lA _),y9 (lA _)])
     filter_upwards [Lp.coeFn_sub (S (bl Q p k)) ((mY.mpr z).toLp sf),
      (mY.mpr z).coeFn_toLp] with w h1 h2
     rw [Pi.sub_apply,h2] at h1; exact (le_abs_self _).trans ((b5 h6 A _ _).trans_eq
@@ -4347,7 +4347,7 @@ private lemma ca {W : Type*} [MS W] {Q : Type*} [RK Q] (u : Measure W) {p : R} (
    exact a₁.trans ((sC rfl fun r hr => by rw [a₂ r hr,pS,a₃ r hr]; rfl).trans a₄.symm)
   have kK : Ig (fun w => ∑ r : Fin m, bD Q (o r) • sf r w) u := F8 _
    fun r _ => (z r).smul (bD Q (o r))
-  rw [zD,lT,F3,← ofReal_integral_norm_eq_lintegral_enorm kK,tO (y6 fun _ => nN _)]
+  rw [zD,lT,F3 kK.1,← ofReal_integral_norm_eq_lintegral_enorm kK,tO (y6 fun _ => nN _)]
  have P := b9 S (by positivity : 0 ≤ γ / (16 * (m : R)))
   M (fun r => (mY.mpr (z r)).toLp (sf r))
   (fun r => ((D r).2.2.1).le)
@@ -4372,7 +4372,7 @@ private lemma cb {K : Type*} [RK K] {p : R} (h6 : 1 < p) [Fact (1 ≤ p)] (S : b
        (a g).coeFn_toLp] with u h1 h2 h3
       have e : (((c • (a g).toLp _) : Lp _ 1 m) : Unit → _) u = c • g := by rw [h2,pS,h3]
       exact h1.trans e.symm }
-   1 (fun g => by rw [u1]; change ‖(a g).toLp _‖ ≤ ‖g‖; rw [lT,F3]; simp [m])
+   1 (fun g => by rw [u1]; change ‖(a g).toLp _‖ ≤ ‖g‖; rw [lT,F3 (a g).1]; simp [m])
  intro y hγ; obtain ⟨d,hδ,f⟩ := ca m h6 (i.comp S) y hγ; refine ⟨d,hδ,fun k => ?_⟩
  have hk := f k; have b : (i (S (bl K p k)) : Unit → bf K p) () = S (bl K p k) := by
   have h := (a (S (bl K p k))).coeFn_toLp; exact (ae_dirac_iff (p := fun u : Unit =>
@@ -5113,10 +5113,10 @@ private lemma cE {W : Type*} [MS W] {K : Type*} [RK K] (u : Measure W) {p : R} (
    have O : ofReal k * (∫⁻ t, (‖(g.1 : R → K) t‖₊ : R8) ∂uI) ≠ ⊤ := eM ENNReal.ofReal_ne_top hO
    have h9 := tM (j2.mpr ⟨G,O⟩) k6; rw [← LS.nd,tA G O,tU,tO c.le] at h9
    have k8 : ‖toL1 g‖ = (∫⁻ t, (‖(g.1 : R → K) t‖₊ : R8) ∂uI).toReal := by
-    have k5 : MemLp (g.1 : R → K) 1 uI := ⟨g.1.aestronglyMeasurable, F3.trans_lt
+    have k5 : MemLp (g.1 : R → K) 1 uI := let h := g.1.aestronglyMeasurable; ⟨h, (F3 h).trans_lt
       (lX (by simpa [enorm_eq_nnnorm] using bw (Fact.out : 1 ≤ p) g.1.aemeasurable) g.2)⟩
     have k3 : (bx K p g : R → K) =ᵐ[uI] (g.1 : R → K) := k5.coeFn_toLp
-    rw [lD, F3, lH (k3.mono fun _ h => by rw [h])]
+    rw [lD, F3 (lA _), lH (k3.mono fun _ h => by rw [h])]
     simp_rw [F4]
    rwa [← k8] at h9
   have B : Ig (fun w => (bY p d (((f : W → _) w).1 : R → K)).toReal) u := by
@@ -5129,7 +5129,7 @@ private lemma cE {W : Type*} [MS W] {K : Type*} [RK K] (u : Measure W) {p : R} (
   have q : Ig (fun w => ‖toL1 ((f : W → _) w)‖) u := (toL1.integrable_comp (mY.mp <| lP f)).norm
   have b := y7 ((mY.mp (lP f)).norm) (B.add (q.const_mul k)) hI
   have ho := integral_add B (q.const_mul k); dsimp [Pi.add_apply] at b
-  rw [ho,iK] at b; have ki : ‖f‖ = ∫ w, ‖(f : W → _) w‖ ∂u := by rw [lD,F3,y9 (lA f)]
+  rw [ho,iK] at b; have ki : ‖f‖ = ∫ w, ‖(f : W → _) w‖ ∂u := by rw [lD,F3 (lA f),y9 (lA f)]
   have h1 := h6 n; have h2 := Z (idx n)
   have i : c₀ / 2 ≤ k * ∫ w, ‖toL1 ((f : W → _) w)‖ ∂u := by linarith
   rw [show c₁ = (c₀ / 2) / k by simp [c₁]; ring, div_le_iff₀' c]
@@ -5165,11 +5165,11 @@ private lemma cE {W : Type*} [MS W] {K : Type*} [RK K] (u : Measure W) {p : R} (
  have C : ∀ r : Fin M, 3 * c₁ / 4 ≤ ∫ w, ‖sf r w‖ ∂u := fun r => by
   have hu : c₁ ≤ ‖uLp r‖ := by
    refine (o r.1).trans_eq ?_
-   rw [lT,F3,y9 (toL1.integrable_comp (mY.mp <| lP _)).aestronglyMeasurable]
+   rw [lT,F3 (toL1.integrable_comp (mY.mp <| lP _)).1,y9 (toL1.integrable_comp (mY.mp <| lP _)).1]
   have kd : ‖uLp r‖ ≤ ‖(mY.mpr (a r)).toLp (sf r)‖ + ‖uLp r - (mY.mpr (a r)).toLp (sf r)‖ := by
    simpa using norm_le_insert' (uLp r) ((mY.mpr (a r)).toLp (sf r))
   have k1 : ‖(mY.mpr (a r)).toLp (sf r)‖ = ∫ w, ‖sf r w‖ ∂u := by
-   rw [lT,F3,y9 (a r).aestronglyMeasurable]
+   rw [lT,F3 (a r).1,y9 (a r).aestronglyMeasurable]
   have kf : c₁ / (4 * (M : R)) ≤ c₁ / 4 := div_le_div_of_nonneg_left J.le (by positivity)
     (by linarith [show (1 : R) ≤ M by exact_mod_cast y])
   linarith [A r]
@@ -5190,14 +5190,14 @@ private lemma cE {W : Type*} [MS W] {K : Type*} [RK K] (u : Measure W) {p : R} (
        lS (bD K (s j)) (sf j w), ih] with t h1 h2 h3
       rw [h1,pA,h2,pS,qM,h3,sI hj]
     exact l Finset.univ
-   rw [lD, F3, y9 (B5 Finset.univ fun r _ => (lA (sf r w)).const_mul _),
+   rw [lD, F3 (lA _), y9 (B5 Finset.univ fun r _ => (lA (sf r w)).const_mul _),
     lH (H.mono fun t ht => by rw [ht])]
   simp_rw [m]; rw [bG, ← iJ _ fun s _ => (F8 _ fun r _ => (mY.mp <| lP (sf r w)).const_mul _).norm,
    ← iK]
   have Q := bX uI (fun r t => ‖(sf r w : R → K) t‖) (fun _ _ => nN _)
    (fun r => (mY.mp <| lP (sf r w)).norm)
   have E : ∀ r : Fin M, (∫ t, ‖(sf r w : R → K) t‖ ∂uI) = ‖sf r w‖ := fun r => by
-    rw [lD,F3,y9 (lA (sf r w))]
+    rw [lD,F3 (lA (sf r w)),y9 (lA (sf r w))]
   simp_rw [E] at Q
   calc (sqrt 3)⁻¹ * sqrt (∑ r, ‖sf r w‖ ^ 2)
     ≤ (sqrt 3)⁻¹ * ∫ t, sqrt (∑ r, ‖(sf r w : R → K) t‖ ^ 2) ∂uI := gL Q (by positivity)
@@ -5262,7 +5262,7 @@ private lemma cE {W : Type*} [MS W] {K : Type*} [RK K] (u : Measure W) {p : R} (
      exact l Finset.univ
     have kc : Ig (fun w => ∑ r : Fin M, bD K (s r) • sf r w) u := F8 _
      fun r _ => (a r).smul (bD K (s r))
-    rw [lD, F3, lH (H.mono fun w hω => by rw [hω]), ← ofReal_integral_norm_eq_lintegral_enorm kc,
+    rw [lD,F3 (lA _),lH (H.mono fun w hω => by rw [hω]),←ofReal_integral_norm_eq_lintegral_enorm kc,
      tO (y6 fun _ => nN _)]
    rw [k1]; have hG : (∑ r : Fin M, bD K (s r) • (mY.mpr (a r)).toLp (sf r)) =
     (∑ r : Fin M, bD K (s r) • uLp r) - ∑ r : Fin M, bD K (s r) •
@@ -5293,7 +5293,7 @@ private lemma cE {W : Type*} [MS W] {K : Type*} [RK K] (u : Measure W) {p : R} (
       rw [a₁,pA,a₂,pS,a₃,hF,b₁,pA,map_add,b₂,pS,map_smul]
     have hv : v = ∑ r : Fin M, bD K (s r) • S (bl K p (idx r.1)) := by simp [v,map_sum,map_smul]
     simpa [hv] using l Finset.univ
-   rw [lD,lD,F3,F3]; refine tM (by simpa [eLpNorm_one_eq_lintegral_enorm] using
+   rw [lD,lD,F3 (lA _),F3 (lA v)]; refine tM (by simpa [F3 (lA v)] using
                  (lP v).2.ne) (lintegral_mono_ae (H.mono fun w hω => ?_))
    rw [hω,← ofReal_norm,← ofReal_norm]; exact oL ((toL1.le_opNorm _).trans
     ((gR (bz K p) (nN _)).trans_eq (u1 _)))
@@ -6946,7 +6946,7 @@ private lemma c0 {W : Type*} [MS W] [StandardBorelSpace W] (K : Type*) [RK K] (u
  have g : ∀ f : Lp K 1 u, eLpNorm (liftFn f) 1 uI = eLpNorm f 1 u := by
   intro f; have B := (lA f).stronglyMeasurable_mk
   have N : Mb (Function.extend emb ((lA f).mk f) 0) := b.measurable_extend B.measurable mK
-  rw [F3,F3]
+  rw [F3 (r f),F3 (lA f)]
   calc (∫⁻ t, ‖Function.extend emb ((lA f).mk f) 0 (q t)‖ₑ ∂uI)
     = ∫⁻ x, ‖Function.extend emb ((lA f).mk f) 0 x‖ₑ ∂v := by
         rw [← l]; exact (lintegral_map N.enorm m).symm
@@ -7932,10 +7932,10 @@ private lemma dg (Q : Type*) [RK Q] {p : R} (h6 : 1 < p) (h7 : p < 2) :
   rw [← u4,h1,u1,lO (w j _ _).norm (aA _ fun _ => nN _)]
  have d : ∀ K (x : be Q p), MemLp (fun z : ℕ × R × R =>
   (((2 : R) ^ (z.1 + 1) : R) : Q) * ker z.1 (Finset.range K) (x.1 : ℕ → Q) z.2) 1 r :=
-  fun K x => ⟨(g K x).aestronglyMeasurable, by rw [F3,s K x]; exact G0⟩
+  fun K x => ⟨(g K x).aestronglyMeasurable, by rw [F3 (g K x).aestronglyMeasurable,s K x]; exact G0⟩
  let a : ℕ → be Q p → Lp Q 1 r := fun K x => (d K x).toLp _; have i : ∀ K x, ‖a K x‖ =
   ∑' j, ∫ q, ‖ker j (Finset.range K) (x.1 : ℕ → Q) q‖ ∂ν2 := fun K x => by
-  rw [lT,F3,s K x,tO (tsum_nonneg fun _ => y6 fun _ => nN _)]
+  rw [lT,F3 (d K x).1,s K x,tO (tsum_nonneg fun _ => y6 fun _ => nN _)]
  have n : ∀ K x y, a K (x + y) = a K x + a K y := fun K x y => by
   have ha := bg (aB x.1 y.1); rw [lE]
   filter_upwards [(d K (x + y)).coeFn_toLp, lB (a K x) (a K y), (d K x).coeFn_toLp,
@@ -8078,7 +8078,7 @@ private lemma dh.{u} {W : Type u} [MS W] [StandardBorelSpace W] (K : Type u) [RK
  let Jfn : Lp K 1 m → ℕ → K := fun f n => if h : ∃ a : Atoms, inj a = n then
    (((m {h.choose.1}).toReal : ℝ) : K) * (f : W → K) h.choose.1 else 0
  have y : ∀ f, Memℓp (Jfn f) 1 ∧ (∑' n, ‖Jfn f n‖) ≤ ‖f‖ := fun f => by
-  have O : (∑' a : Atoms, ‖(f : W → K) a.1‖ₑ * m {a.1}) = eLpNorm f 1 m := by rw [F3,k]
+  have O : (∑' a : Atoms, ‖(f : W → K) a.1‖ₑ * m {a.1}) = eLpNorm f 1 m := by rw [F3 (lA f),k]
   have Q : Sm fun a : Atoms => (m {a.1}).toReal * ‖(f : W → K) a.1‖ := by
    have j : (∑' a : Atoms, ‖(f : W → K) a.1‖ₑ * m {a.1}) ≠ ⊤ := O.symm ▸ (lP f).2.ne
    have hc : ∀ a : Atoms, ‖(f : W → K) a.1‖ₑ * m {a.1} =
@@ -8144,7 +8144,7 @@ private lemma dh.{u} {W : Type u} [MS W] [StandardBorelSpace W] (K : Type u) [RK
    (by by_cases h0 : (0 : K) ∈ U <;> simp [h0,M.compl])
  have t : ∀ w, eLpNorm (Rfn w) 1 m ≤ ofReal ‖w‖ := fun w => by
   have P : Sm fun n => ‖w n‖ := by simpa using (lp.memℓp w).summable z1
-  have E : Sm fun a : Atoms => ‖w (inj a)‖ := P.comp_injective l; rw [F3,k]
+  have E : Sm fun a => ‖w (inj a)‖ := P.comp_injective l; rw [F3 (i w).aestronglyMeasurable,k]
   have G : ∀ a : Atoms, ‖Rfn w a.1‖ₑ * m {a.1} = ofReal ‖w (inj a)‖ := fun a => by
    have A : 0 < (m {a.1}).toReal := j4 a.2.ne' (mT m _)
    dsimp [Rfn]; rw [x7 a.2, ← ofReal_norm, y1, norm_inv, rO, aP A, ← oT (mT m {a.1}),
@@ -8302,7 +8302,7 @@ private lemma di {W : Type*} [MS W] [StandardBorelSpace W] (K : Type*) [RK K] (m
   rw [h2,Measure.map_smul,h1]
  have k : ∀ (g : R → K), Mb g → eLpNorm (S.indicator (g ∘ G ∘ emb)) 1 m = m S * eLpNorm g 1 uI :=
   fun g p => by
-   rw [F3, F3,
+   rw [F3 ((p.comp H).aestronglyMeasurable.indicator Y), F3 p.aestronglyMeasurable,
     show (fun w => ‖S.indicator (g ∘ G ∘ emb) w‖ₑ) = S.indicator (fun w => ‖g (G (emb w))‖ₑ)
      by ext w; by_cases h : w ∈ S <;> simp [h],
     lI Y]
@@ -8362,13 +8362,13 @@ private lemma dk {Ω' : Type*} [MS Ω'] {K : Type*} [RK K] (v : Measure Ω') {E�
        lS r ((g f).toLp _), (g f).coeFn_toLp] with w a b c' d
       rw [a,b,pS,map_smul,c',pS,d] }
    ‖T‖ (fun f => by
-    dsimp [LinearMap.coe_mk,AddHom.coe_mk]; rw [lT,lD,F3,F3,← tO (nN T),← tU]
-    refine tM (eM oF (by simpa [eLpNorm_one_eq_lintegral_enorm] using (lP f).2.ne)) ?_
+    dsimp [LinearMap.coe_mk,AddHom.coe_mk]; rw [lT,lD,F3 (g f).1,F3 (lA f),← tO (nN T),← tU]
+    refine tM (eM oF (by simpa [F3 (lA f)] using (lP f).2.ne)) ?_
     rw [← lintegral_const_mul'' _ (lA f).enorm]; exact lM fun w => by
      simp only [← ofReal_norm,← oM (nN T)]; exact oL (T.le_opNorm _))
  have i : IE K (Lp E₁ 1 v) (Lp E₂ 1 v) := ⟨mapT, c, hc, fun f => by
-  change c * ‖f‖ ≤ ‖(g f).toLp _‖; rw [lT,lD,F3,F3,← tO hc.le,← tU]; refine tM (by
-   simpa [eLpNorm_one_eq_lintegral_enorm] using (g f).2.ne) ?_
+  change c * ‖f‖ ≤ ‖(g f).toLp _‖; rw [lT,lD,F3 (lA f),F3 (g f).1,← tO hc.le,← tU]; refine tM (by
+   simpa [F3 (g f).1] using (g f).2.ne) ?_
   rw [← lintegral_const_mul'' _ (lA f).enorm]; exact lM fun w => by
    simp only [← ofReal_norm,← oM hc.le]; exact oL (hT _)⟩
  exact (IE.oe e₁.toContinuousLinearEquiv).trans <| i.trans (IE.oe e₂.symm.toContinuousLinearEquiv)
@@ -8396,10 +8396,10 @@ private lemma dm (K : Type*) [RK K] : IE K (PT K (Lp K 1 uI) (Lp K 1 uI))
   have hasm : AM (fun q : R × R => (f : R → K) q.1 * (g : R → K) q.2) ν2 :=
    ((lA f).comp_quasiMeasurePreserving qF).mul ((lA g).comp_quasiMeasurePreserving qS)
   refine ⟨hasm,?_⟩
-  rw [F3,lintegral_prod _ hasm.enorm]; simp_rw [enorm_mul,lintegral_const_mul'' _ (lA g).enorm]
+  rw [F3 hasm,lintegral_prod _ hasm.enorm]; simp_rw [enorm_mul,lintegral_const_mul'' _ (lA g).enorm]
   rw [lintegral_mul_const'' _ (lA f).enorm]; exact eL
-   (by simpa [eLpNorm_one_eq_lintegral_enorm] using (lP f).2)
-   (by simpa [eLpNorm_one_eq_lintegral_enorm] using (lP g).2)
+   (by simpa [F3 (lA f)] using (lP f).2)
+   (by simpa [F3 (lA g)] using (lP g).2)
  let M2 : PT K (Lp K 1 uI) (Lp K 1 uI) →L[K] Lp K 1 ν2 := PT.lf <| LinearMap.mkContinuous₂
   (LinearMap.mk₂ K (fun f g => (i f g).toLp _) (fun f1 f2 g => by
     rw [lE]; filter_upwards [(i (f1 + f2) g).coeFn_toLp, qF.ae (lB f1 f2), lB ((i f1 g).toLp _)
@@ -8420,7 +8420,7 @@ private lemma dm (K : Type*) [RK K] : IE K (PT K (Lp K 1 uI) (Lp K 1 uI))
      (i f g).coeFn_toLp] with q a b c d
     rw [a,b,pS,qM,u6,c,pS,d,qM]))
   1 (fun f g => v0 <| by
-   dsimp [LinearMap.mk₂_apply]; rw [u1,lT,lD,lD,F3,F3,F3,lintegral_prod _ (i f g).1.enorm]
+   dsimp; rw [u1,lT,lD,lD,F3 (i f g).1,F3 (lA f),F3 (lA g),lintegral_prod _ (i f g).1.enorm]
    simp_rw [enorm_mul,lintegral_const_mul'' _ (lA g).enorm]
    rw [lintegral_mul_const'' _ (lA f).enorm,tU])
  let eB := bb K uI (Lp K 1 uI); have y : ∀ (v : Lp K 1 uI) (g : Lp K 1 uI),
@@ -8476,7 +8476,7 @@ private lemma dm (K : Type*) [RK K] : IE K (PT K (Lp K 1 uI) (Lp K 1 uI))
    B5 sf.range fun v _ => ((lA v).comp_quasiMeasurePreserving qF).mul
      ((G8.indicator (sf.measurableSet_fiber v)).comp_quasiMeasurePreserving
        qS)
-  rw [lD, lT, F3, F3, lH (B.mono fun q h => by rw [h]), lintegral_prod_symm _ z.enorm]
+  rw [lD, lT, F3 (lA _), F3 z, lH (B.mono fun q h => by rw [h]), lintegral_prod_symm _ z.enorm]
   congr 1; refine lC fun t => ?_; have M : ∀ s, (∑ v ∈ sf.range,
    (v : R → K) s * (sf ⁻¹' {v}).indicator (fun _ => (1 : K)) t) = (sf t : R → K) s :=
    fun s => by
@@ -8484,7 +8484,7 @@ private lemma dm (K : Type*) [RK K] : IE K (PT K (Lp K 1 uI) (Lp K 1 uI))
       rw [F7 (s := sf ⁻¹' {v}) (fun hm => h (F6.mp hm).symm),u3])
      (fun h => absurd (sf.mem_range_self t) h),
      iM (s := sf ⁻¹' {sf t}) (mem_singleton (sf t)), u2]
-  simp_rw [M]; rw [← F3,← ofReal_norm,lD,oT (Lp.eLpNorm_ne_top (sf t))]
+  simp_rw [M]; rw [← F3 (lA (sf t)),← ofReal_norm,lD,oT (Lp.eLpNorm_ne_top (sf t))]
  refine ⟨M2,1,z1,fun u => ?_⟩
  have l : ‖M2‖ ≤ 1 := (PT.nl _).trans (H2 _ z0 _)
  have G : ∀ w : Lp (Lp K 1 uI) 1 uI, ‖M2 (eB.symm w)‖ = ‖w‖ := fun w => by
